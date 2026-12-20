@@ -1,0 +1,58 @@
+FUNCTION "FC_Tank_HmiRead" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+BEGIN
+    IF NOT %M1.7 THEN
+        %MW2 := INT_TO_WORD("DB_HMI_Tank".Mode);
+        %MD4 := REAL_TO_DWORD("DB_HMI_Tank".SetpointPct);
+        %MD8 := REAL_TO_DWORD("DB_HMI_Tank".HysteresisPct);
+        %M1.7 := TRUE;
+    END_IF;
+
+    "DB_HMI_Tank".StartAuto := %M0.0;
+    "DB_HMI_Tank".Stop := %M0.1;
+    "DB_HMI_Tank".ManualFill := %M0.2;
+    "DB_HMI_Tank".ManualDrain := %M0.3;
+    "DB_HMI_Tank".ResetFault := %M0.4;
+    "DB_HMI_Tank".Mode := WORD_TO_INT(%MW2);
+    "DB_HMI_Tank".SetpointPct := DWORD_TO_REAL(%MD4);
+    "DB_HMI_Tank".HysteresisPct := DWORD_TO_REAL(%MD8);
+END_FUNCTION
+
+FUNCTION "FC_Tank_HmiWrite" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+BEGIN
+    %M12.0 := "DB_HMI_Tank".FillValveCmd;
+    %M12.1 := "DB_HMI_Tank".DrainValveCmd;
+    %M12.2 := "DB_HMI_Tank".AutoActive;
+    %M12.3 := "DB_HMI_Tank".Fault;
+    %M12.4 := "DB_HMI_Tank".AlarmLowLow;
+    %M12.5 := "DB_HMI_Tank".AlarmHighHigh;
+    %MD16 := REAL_TO_DWORD("DB_HMI_Tank".LevelPct);
+
+    %M20.0 := "DB_HMI_Tank".LevelPct >= 10.0;
+    %M20.1 := "DB_HMI_Tank".LevelPct >= 20.0;
+    %M20.2 := "DB_HMI_Tank".LevelPct >= 30.0;
+    %M20.3 := "DB_HMI_Tank".LevelPct >= 40.0;
+    %M20.4 := "DB_HMI_Tank".LevelPct >= 50.0;
+    %M20.5 := "DB_HMI_Tank".LevelPct >= 60.0;
+    %M20.6 := "DB_HMI_Tank".LevelPct >= 70.0;
+    %M20.7 := "DB_HMI_Tank".LevelPct >= 80.0;
+    %M21.0 := "DB_HMI_Tank".LevelPct >= 90.0;
+    %M21.1 := "DB_HMI_Tank".LevelPct >= 99.0;
+
+    IF "DB_HMI_Tank".Fault THEN
+        %MW22 := 4;
+    ELSIF "DB_HMI_Tank".Mode = 0 THEN
+        %MW22 := 0;
+    ELSIF "DB_HMI_Tank".Mode = 1 THEN
+        %MW22 := 1;
+    ELSIF "DB_HMI_Tank".AutoActive THEN
+        %MW22 := 2;
+    ELSIF "DB_HMI_Tank".Mode = 2 THEN
+        %MW22 := 3;
+    ELSE
+        %MW22 := 5;
+    END_IF;
+END_FUNCTION

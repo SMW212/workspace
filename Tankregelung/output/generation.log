@@ -1,0 +1,150 @@
+16:44:05 Starting TIA Portal V21 in mode: WithUserInterface
+16:44:33 Created project: C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\TiaProject\Tankregelung\Tankregelung.ap21
+16:44:46 Created PLCSIM Advanced target: OrderNumber:6ES7 516-3AP03-0AB0/V4.0
+16:44:47 CPU master-secret state before protect: WithoutPassword
+16:44:47 Configured the documented simulation-only PLC master secret.
+16:44:47 PLC access control: EnabledWithAccessControl
+16:44:47 CPU CommunicationMode before: 1
+16:44:47 CPU CommunicationMode set to: 1
+16:44:47 System role: Engineering administrator
+16:44:47 System role: Engineering standard
+16:44:47 System role: Drive Administrator
+16:44:47 System role: Drive Safety Engineer
+16:44:47 System role: Drive Engineer and Service
+16:44:47 System role: Drive Operator
+16:44:47 System role: Drive Guest
+16:44:47 System role: Drive Ext. Role Fieldbus
+16:44:47 System role: Drive Ext. Role SDI Standard/Adv
+16:44:47 System role: HMI Administrator
+16:44:47 System role: HMI Operator
+16:44:47 System role: HMI Monitor
+16:44:47 System role: HMI Monitor Client
+16:44:47 System role: HMI Online Configuration Engineer
+16:44:47 System role: PLC administrator
+16:44:47 System role: PLC F administrator
+16:44:47 System role: PLC user
+16:44:47 System role: NET Administrator
+16:44:47 System role: NET Standard
+16:44:47 System role: NET Diagnose
+16:44:48 UMAC project user: DemoAdmin
+16:44:48 Assigned UMAC role: HMI Administrator
+16:44:48 Assigned UMAC role: PLC administrator
+16:44:48 Assigned UMAC role: PLC F administrator
+16:44:48 UMAC device rights: 28
+16:44:48   Right: HMI-Zugriff | ProtectionLevelHMIAccess
+16:44:48   Right: Lesezugriff | ProtectionLevelReadAccess
+16:44:48   Right: Vollzugriff | ProtectionLevelFullAccess
+16:44:48   Right: OPC UA-Server-Zugriff | OPCUAServerAccess
+16:44:48   Right: Benutzer-Authentifizierung des OPC UA-Clients | UserAuthenticationOfTheOPCUAClient
+16:44:48   Right: Zertifikate verwalten | ManageCertificates
+16:44:48   Right: Betriebszustand ändern | WebChangeOperatingMode
+16:44:48   Right: Default-Seite des Webservers ändern | WebChangeDefaultWebPage
+16:44:48   Right: Diagnose lesen | WebAllowDiagnostics
+16:44:48   Right: Meldungen quittieren | WebAcknowledgeAlarms
+16:44:48   Right: Syslog-Puffer der CPU lesen  | WebReadSyslog
+16:44:48   Right: LED-Blinktest durchführen | WebFlashLED
+16:44:48   Right: Firmware aktualisieren | WebPerformFirmwareUpdate
+16:44:48   Right: Zeiteinstellungen ändern | WebChangeTimeSetting
+16:44:48   Right: Backup der CPU erzeugen | WebCreateBackupPLC
+16:44:48   Right: CPU über eine Backup-Datei wiederherstellen | WebRestorePLCBackupFile
+16:44:48   Right: Servicedaten herunterladen | WebDownloadServiceData
+16:44:48   Right: Prozessdaten lesen | WebReadTags
+16:44:48   Right: Prozessdaten der Beobachtungstabellen lesen | WebReadWatchTables
+16:44:48   Right: Prozessdaten schreiben | WebWriteTags
+16:44:48   Right: Prozessdaten der Beobachtungstabellen schreiben | WebWriteWatchTables
+16:44:48   Right: Anwenderdefinierte Webseiten öffnen | WebOpenUserDefinedWebPages
+16:44:48   Right: Anwenderdefinierte Webseiten verwalten | WebManageUserDefinedWebPages
+16:44:48   Right: Prozessdaten über Befehle des Automation Webpage Programming (AWP) schreiben | WebWriteUserDefinedWebPages
+16:44:48   Right: Dateien lesen | WebReadFiles
+16:44:48   Right: Dateien schreiben/löschen | WebWriteFiles
+16:44:48   Right: HTTP-Response Header des Webservers ändern | WebChangeWebserverResponseHeaders
+16:44:48   Right: Systemwebseiten verwalten | WebManageSystemPages
+16:44:48 Assigned UMAC role: DemoPlcFullAccess
+16:44:52 Imported and generated PLC source: C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\Tankregelung.scl
+16:44:59 PLC compile: Warning, errors=0, warnings=7
+16:44:59 PLC Warning: PLC_1 | 
+16:44:59 PLC   Warning: Hardware configuration | 
+16:44:59 PLC     Warning: PLC_Tankregelung |  
+16:44:59 PLC       Warning: Profilschiene_0 |  
+16:44:59 PLC         Warning: PLC_1 |  
+16:44:59 PLC           Warning: CPU-Display_1 |  
+16:44:59 PLC             Warning:  | The S7-1500 CPU display does not contain any password protection.
+16:44:59 PLC   Warning: Program blocks | 
+16:44:59 PLC     Success: Main (OB1) | Block was successfully compiled.
+16:44:59 PLC     Success: FC_Tank_HmiRead (FC1) | Block was successfully compiled.
+16:44:59 PLC     Success: FC_Tank_HmiWrite (FC2) | Block was successfully compiled.
+16:44:59 PLC     Warning: FB_TankControl (FB1) | 
+16:44:59 PLC       Warning: 16 | The parameter '#Fault' might not be initialized.
+16:44:59 PLC       Warning: 33 | The parameter '#Fault' might not be initialized.
+16:44:59 PLC       Warning: 36 | The parameter '#Fault' might not be initialized.
+16:44:59 PLC       Warning: 43 | The parameter '#AutoActive' might not be initialized.
+16:44:59 PLC       Warning: 43 | The parameter '#Fault' might not be initialized.
+16:44:59 PLC       Warning: 53 | The parameter '#Fault' might not be initialized.
+16:44:59 PLC       Success:  | Block was successfully compiled.
+16:44:59 PLC     Success: FB_TankSim (FB2) | Block was successfully compiled.
+16:44:59 PLC     Success: FB_TankControl_DB (DB2) | Block was successfully compiled.
+16:44:59 PLC Warning:  | Compiling finished (errors: 0; warnings: 7)
+16:45:14 Unified catalog candidates: 11
+16:45:14   OrderNumber:6AV2 155-xxxxx-xxxx/21.0.0.0 | WinCC Unified PC RT | Runtime Software für PC-basierte Visualisierung (erfordert SIMATIC Unified PC) | 21.0.0.0
+16:45:21 Created WinCC Unified PC device: OrderNumber:6AV2 155-xxxxx-xxxx/21.0.0.0
+16:45:22 Plugged Unified Ethernet card: OrderNumber:IE_CP/SW V8.2 ...
+16:45:22 Network interface on DP-Schnittstelle_1 type=Profibus nodes=1
+16:45:22 Network interface on PROFINET-Schnittstelle_1 type=Ethernet nodes=1
+16:45:22 Network interface on PROFINET interface type=Ethernet nodes=1
+16:45:22 Set node address 192.168.0.19
+16:45:22 Set node address 192.168.0.20
+16:45:22 Connected PLC and Unified PC on subnet PN_Tankregelung
+16:45:23 HMI connection InitialAddress skipped: Error when calling method 'set_InitialAddress' of type 'Siemens.Engineering.HmiUnified.HmiConnections.HmiConnection'.
+
+Unsupported format for Initial Address
+16:45:23 HMI connection enabled at startup.
+16:45:23 Driver property Physic.LocAddress=192.168.0.20
+16:45:23 Driver property Physic.LocDeviceName=S7ONLINE
+16:45:23 Driver property Protocol.RemStAddress=192.168.0.19
+16:45:23 Driver property Protocol.RemStAddress=192.168.0.19
+16:45:23 HMI connection HMI_Verbindung_1 driver=SIMATIC S7 1200/1500 initialAddress=Version=16.0.0.0;CommunicationInterface=Industrial Ethernet;HostAccessPoint=S7ONLINE;HostAddress=192.168.0.20;PlcAddress=192.168.0.19; disabledAtStartup=False
+16:45:24 Absolute marker fallback for tag Tank_LevelPct
+16:45:24 Absolute marker fallback for tag Tank_SetpointPct
+16:45:24 Absolute marker fallback for tag Tank_HysteresisPct
+16:45:24 Further absolute marker fallbacks are suppressed.
+16:45:27 HMI start screen: Tank_Overview
+16:45:27 RuntimeSettings type: Siemens.Engineering.HmiUnified.RuntimeSettings.HmiRuntimeSetting
+16:45:27 RuntimeSettings attribute: AutoLogOffURL | access=ReadWrite | value=<null>
+16:45:27 RuntimeSettings attribute: BitSelection | access=ReadWrite | value=False
+16:45:27 RuntimeSettings attribute: BitSelectionStrategyForResourceLists | access=ReadWrite | value=ExactMatch
+16:45:27 RuntimeSettings attribute: BitSelectionStrategyForTagDynamization | access=ReadWrite | value=ExactMatch
+16:45:27 RuntimeSettings attribute: CentralInputHint | access=ReadWrite | value=Customized
+16:45:27 RuntimeSettings attribute: CentralPanning | access=ReadWrite | value=Customized
+16:45:27 RuntimeSettings attribute: CentralZooming | access=ReadWrite | value=Customized
+16:45:27 RuntimeSettings attribute: EnableLanguageCompatibleFontFamilies | access=ReadWrite | value=False
+16:45:27 RuntimeSettings attribute: GMPEnabled | access=ReadWrite | value=False
+16:45:27 RuntimeSettings attribute: GeneralESIGCommentsStrategy | access=ReadWrite | value=BothComments
+16:45:27 RuntimeSettings attribute: HmiExclusiveOperationSettings | access=ReadWrite | value=<null>
+16:45:27 RuntimeSettings attribute: HmiReportingSettings | access=ReadWrite | value=Siemens.Engineering.HmiUnified.RuntimeSettings.HmiReportingSettings
+16:45:27 RuntimeSettings attribute: HmiUnifiedTagSettings | access=ReadWrite | value=Siemens.Engineering.HmiUnified.RuntimeSettings.HmiUnifiedTagSettings
+16:45:27 RuntimeSettings attribute: HmiUpssRuntimeSettings | access=ReadWrite | value=Siemens.Engineering.HmiUnified.RuntimeSettings.HmiUpssRuntimeSettings
+16:45:27 RuntimeSettings attribute: LanguageAndFonts | access=Read | value=Siemens.Engineering.HmiUnified.RuntimeSettings.HmiLanguageAndFontAssociation
+16:45:27 RuntimeSettings attribute: MaxLoginRuntimeSettings | access=ReadWrite | value=Siemens.Engineering.HmiUnified.RuntimeSettings.HmiMaxLoginRuntimeSettings
+16:45:27 RuntimeSettings attribute: OpcUaServerRuntimeSettings | access=ReadWrite | value=Siemens.Engineering.HmiUnified.RuntimeSettings.HmiOpcUaServerRuntimeSettings
+16:45:27 RuntimeSettings attribute: ProcessDiagnosticsRuntimeSettings | access=ReadWrite | value=Siemens.Engineering.HmiUnified.RuntimeSettings.HmiProcessDiagnosticsRuntimeSettings
+16:45:27 RuntimeSettings attribute: RuntimeResourceSettings | access=ReadWrite | value=Siemens.Engineering.HmiUnified.RuntimeSettings.HmiRuntimeResourceSettings
+16:45:27 RuntimeSettings attribute: ScreenResolution | access=ReadWrite | value=SR_1920X1080
+16:45:27 RuntimeSettings attribute: StartScreen | access=ReadWrite | value=Tank_Overview
+16:45:27 RuntimeSettings attribute: TelemetryRuntimeSettings | access=ReadWrite | value=Siemens.Engineering.HmiUnified.RuntimeSettings.HmiTelemetryRuntimeSettings
+16:45:38 Created Unified tags, alarms, Tank_Overview, and Alarms screens.
+16:45:53 HMI compile: Error, errors=2, warnings=0
+16:45:53 HMI Error: HMI_Unified_PC | 
+16:45:53 HMI   Success: Hardware configuration | 
+16:45:53 HMI   Error: HMI_RT_1 | 
+16:45:53 HMI     Information:  | Software compilation started.
+16:45:53 HMI     Information:  | Number of configured tags: 26
+16:45:53 HMI     Information:  | Number of configured PowerTags: 26
+16:45:53 HMI     Information:  | Number of used screens: 2
+16:45:53 HMI     Information:  | Number of connections: 1
+16:45:53 HMI     Error: Runtime settings | 
+16:45:53 HMI       Error:  | The entered password confirmation does not match the password. 
+16:45:53 HMI       Error:  | The entered password does not comply with the password security concept: At least one special character, at least one number, minimum length of 8 characters, one lower case and one upper case letter. 
+16:45:53 HMI Error:  | Compiling finished (errors: 2; warnings: 0)
+16:45:53 HMI compile reported a Unified runtime password policy error. The project is archived anyway. Set a matching runtime password in TIA Portal.
+16:45:55 Archived project: C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\Tankregelung.zap21
+16:45:55 Wrote verification summary: C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\verification-summary.txt

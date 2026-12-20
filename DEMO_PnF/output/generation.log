@@ -1,0 +1,118 @@
+18:54:47 Starting TIA Portal V21 in mode: WithoutUserInterface
+18:57:42 Created project: C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\output\TiaProject\DEMO_PnF\DEMO_PnF.ap21
+18:57:59 Created PLCSIM Advanced target: OrderNumber:6ES7 516-3AP03-0AB0/V4.0
+18:58:00 CPU master-secret state before protect: WithoutPassword
+18:58:00 Configured the documented simulation-only PLC master secret.
+18:58:00 PLC access control: EnabledWithAccessControl
+18:58:00 System role: Engineering administrator
+18:58:00 System role: Engineering standard
+18:58:00 System role: Drive Administrator
+18:58:00 System role: Drive Safety Engineer
+18:58:00 System role: Drive Engineer and Service
+18:58:00 System role: Drive Operator
+18:58:00 System role: Drive Guest
+18:58:00 System role: Drive Ext. Role Fieldbus
+18:58:00 System role: Drive Ext. Role SDI Standard/Adv
+18:58:00 System role: HMI Administrator
+18:58:00 System role: HMI Operator
+18:58:00 System role: HMI Monitor
+18:58:00 System role: HMI Monitor Client
+18:58:00 System role: HMI Online Configuration Engineer
+18:58:00 System role: PLC administrator
+18:58:00 System role: PLC F administrator
+18:58:00 System role: PLC user
+18:58:00 System role: NET Administrator
+18:58:00 System role: NET Standard
+18:58:00 System role: NET Diagnose
+18:58:01 UMAC project user: DemoAdmin
+18:58:01 Assigned UMAC role: HMI Administrator
+18:58:01 Assigned UMAC role: PLC administrator
+18:58:01 Assigned UMAC role: PLC F administrator
+18:58:01 UMAC device rights: 28
+18:58:01   Right: HMI-Zugriff | ProtectionLevelHMIAccess
+18:58:01   Right: Lesezugriff | ProtectionLevelReadAccess
+18:58:01   Right: Vollzugriff | ProtectionLevelFullAccess
+18:58:01   Right: OPC UA-Server-Zugriff | OPCUAServerAccess
+18:58:01   Right: Benutzer-Authentifizierung des OPC UA-Clients | UserAuthenticationOfTheOPCUAClient
+18:58:01   Right: Zertifikate verwalten | ManageCertificates
+18:58:01   Right: Betriebszustand ändern | WebChangeOperatingMode
+18:58:01   Right: Default-Seite des Webservers ändern | WebChangeDefaultWebPage
+18:58:01   Right: Diagnose lesen | WebAllowDiagnostics
+18:58:01   Right: Meldungen quittieren | WebAcknowledgeAlarms
+18:58:01   Right: Syslog-Puffer der CPU lesen  | WebReadSyslog
+18:58:01   Right: LED-Blinktest durchführen | WebFlashLED
+18:58:01   Right: Firmware aktualisieren | WebPerformFirmwareUpdate
+18:58:01   Right: Zeiteinstellungen ändern | WebChangeTimeSetting
+18:58:01   Right: Backup der CPU erzeugen | WebCreateBackupPLC
+18:58:01   Right: CPU über eine Backup-Datei wiederherstellen | WebRestorePLCBackupFile
+18:58:01   Right: Servicedaten herunterladen | WebDownloadServiceData
+18:58:01   Right: Prozessdaten lesen | WebReadTags
+18:58:01   Right: Prozessdaten der Beobachtungstabellen lesen | WebReadWatchTables
+18:58:01   Right: Prozessdaten schreiben | WebWriteTags
+18:58:01   Right: Prozessdaten der Beobachtungstabellen schreiben | WebWriteWatchTables
+18:58:01   Right: Anwenderdefinierte Webseiten öffnen | WebOpenUserDefinedWebPages
+18:58:01   Right: Anwenderdefinierte Webseiten verwalten | WebManageUserDefinedWebPages
+18:58:01   Right: Prozessdaten über Befehle des Automation Webpage Programming (AWP) schreiben | WebWriteUserDefinedWebPages
+18:58:01   Right: Dateien lesen | WebReadFiles
+18:58:01   Right: Dateien schreiben/löschen | WebWriteFiles
+18:58:01   Right: HTTP-Response Header des Webservers ändern | WebChangeWebserverResponseHeaders
+18:58:01   Right: Systemwebseiten verwalten | WebManageSystemPages
+18:58:01 Assigned UMAC role: DemoPlcFullAccess
+18:58:08 Imported and generated PLC source: C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\output\DEMO_PnF.scl
+18:58:14 PLC compile: Warning, errors=0, warnings=1
+18:58:14 PLC Warning: PLC_1 | 
+18:58:14 PLC   Warning: Hardware configuration | 
+18:58:14 PLC     Warning: PLC_DEMO_PnF |  
+18:58:14 PLC       Warning: Profilschiene_0 |  
+18:58:14 PLC         Warning: PLC_1 |  
+18:58:14 PLC           Warning: CPU-Display_1 |  
+18:58:14 PLC             Warning:  | The S7-1500 CPU display does not contain any password protection.
+18:58:14 PLC   Success: PLC data types | 
+18:58:14 PLC     Success: UDT_Zone (UDT) | The data type was successfully updated.
+18:58:14 PLC     Success: UDT_Carrier (UDT) | The data type was successfully updated.
+18:58:14 PLC     Success: UDT_Station (UDT) | The data type was successfully updated.
+18:58:14 PLC   Success: Program blocks | 
+18:58:14 PLC     Success: Main (OB1) | Block was successfully compiled.
+18:58:14 PLC     Success: FC_PnF_HmiRead (FC1) | Block was successfully compiled.
+18:58:14 PLC     Success: FC_PnF_HmiWrite (FC2) | Block was successfully compiled.
+18:58:14 PLC     Success: FB_PnF_Control (FB1) | Block was successfully compiled.
+18:58:14 PLC     Success: FB_PnF_PlantSim (FB2) | Block was successfully compiled.
+18:58:14 PLC     Success: FB_PnF_SelfTest (FB3) | Block was successfully compiled.
+18:58:14 PLC Warning:  | Compiling finished (errors: 0; warnings: 1)
+18:58:40 Unified catalog candidates: 11
+18:58:40   OrderNumber:6AV2 155-xxxxx-xxxx/21.0.0.0 | WinCC Unified PC RT | Runtime Software für PC-basierte Visualisierung (erfordert SIMATIC Unified PC) | 21.0.0.0
+18:58:48 Created WinCC Unified PC device: OrderNumber:6AV2 155-xxxxx-xxxx/21.0.0.0
+18:58:48 Network interface on DP-Schnittstelle_1 type=Profibus nodes=1
+18:58:48 Network interface on PROFINET-Schnittstelle_1 type=Ethernet nodes=1
+18:58:48 Set node address 192.168.0.1
+18:58:48 Unified PC has no Ethernet node; HMI uses the PLC IP 192.168.0.1 without a subnet connection.
+18:58:49 HMI connection Partner skipped: 'set_Partner' is not supported by type 'Siemens.Engineering.HmiUnified.HmiConnections.HmiConnection'.
+18:58:49 HMI connection Partner skipped: 'set_Partner' is not supported by type 'Siemens.Engineering.HmiUnified.HmiConnections.HmiConnection'.
+18:58:49 HMI connection Station skipped: 'set_Station' is not supported by type 'Siemens.Engineering.HmiUnified.HmiConnections.HmiConnection'.
+18:58:49 HMI connection Node skipped: 'set_Node' is not supported by type 'Siemens.Engineering.HmiUnified.HmiConnections.HmiConnection'.
+18:58:49 HMI connection InitialAddress skipped: Error when calling method 'set_InitialAddress' of type 'Siemens.Engineering.HmiUnified.HmiConnections.HmiConnection'.
+
+Unsupported format for Initial Address
+18:58:49 HMI connection driver=SIMATIC S7 1200/1500 partner= station=
+18:58:50 Absolute marker fallback for tag Cmd_Start
+18:58:50 Absolute marker fallback for tag Cmd_Stop
+18:58:50 Absolute marker fallback for tag Cmd_Reset
+18:58:50 Further absolute marker fallbacks are suppressed.
+18:59:01 HMI start screen: Overview
+18:59:23 Created Unified tags, alarm, overview, and alarms screens.
+18:59:26 HMI compile: Error, errors=2, warnings=0
+18:59:26 HMI Error: HMI_Unified_PC | 
+18:59:26 HMI   Success: Hardware configuration | 
+18:59:26 HMI   Error: HMI_RT_1 | 
+18:59:26 HMI     Information:  | Software compilation started.
+18:59:26 HMI     Information:  | Number of configured tags: 85
+18:59:26 HMI     Information:  | Number of configured PowerTags: 85
+18:59:26 HMI     Information:  | Number of used screens: 2
+18:59:26 HMI     Information:  | Number of connections: 1
+18:59:26 HMI     Error: Runtime settings | 
+18:59:26 HMI       Error:  | The entered password confirmation does not match the password. 
+18:59:26 HMI       Error:  | The entered password does not comply with the password security concept: At least one special character, at least one number, minimum length of 8 characters, one lower case and one upper case letter. 
+18:59:26 HMI Error:  | Compiling finished (errors: 2; warnings: 0)
+18:59:26 HMI compile reported a Unified runtime password policy error. The project is archived anyway. Set a matching runtime password in TIA Portal.
+18:59:27 Archived project: C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\output\DEMO_PnF.zap21
+18:59:27 Wrote verification summary: C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\output\verification-summary.txt

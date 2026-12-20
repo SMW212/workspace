@@ -1,0 +1,11 @@
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\obj\Release\net48\TankregelungGenerator.csproj.AssemblyReference.cache
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\obj\Release\net48\TankregelungGenerator.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\obj\Release\net48\TankregelungGenerator.AssemblyInfoInputs.cache
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\obj\Release\net48\TankregelungGenerator.AssemblyInfo.cs
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\obj\Release\net48\TankregelungGenerator.csproj.CoreCompileInputs.cache
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\obj\Release\net48\TankregelungGenerator.sourcelink.json
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\bin\Release\net48\TankregelungGenerator.exe.config
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\bin\Release\net48\TankregelungGenerator.exe
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\bin\Release\net48\TankregelungGenerator.pdb
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\obj\Release\net48\TankregelungGenerator.exe
+C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\generator\obj\Release\net48\TankregelungGenerator.pdb

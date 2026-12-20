@@ -1,0 +1,67 @@
+DATA_BLOCK "DB_PnF"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+VAR
+   Cmd_Start : Bool := FALSE;
+   Cmd_Stop : Bool := FALSE;
+   Cmd_Reset : Bool := FALSE;
+   Cmd_Auto : Bool := TRUE;
+   Cmd_Manual : Bool := FALSE;
+   Cmd_Step : Bool := FALSE;
+   Cmd_Acknowledge : Bool := FALSE;
+   Cmd_RunSelfTest : Bool := FALSE;
+
+   Sim_Enable : Bool := TRUE;
+   Sim_FaultZone : Int := 0;
+   Sim_FaultStation : Int := 0;
+   Sim_JamCarrier : Int := 0;
+
+   Config_MoveInterval : Time := T#500ms;
+   Config_LoadTime : Time := T#2s;
+   Config_BuildTime : Time := T#4s;
+   Config_UnloadTime : Time := T#2s;
+   Config_BlockedPulseLimit : Int := 20;
+
+   Status_Running : Bool := FALSE;
+   Status_Auto : Bool := TRUE;
+   Status_Manual : Bool := FALSE;
+   Status_Fault : Bool := FALSE;
+   Status_Ready : Bool := TRUE;
+   Status_MovePulse : Bool := FALSE;
+   Status_Blocked : Bool := FALSE;
+   Status_SequenceFault : Bool := FALSE;
+   Status_InvariantFault : Bool := FALSE;
+   Status_ActiveCarriers : Int := 3;
+   Status_LoadedProducts : Int := 0;
+   Status_BuiltProducts : Int := 0;
+   Status_CompletedProducts : DInt := 0;
+   Status_CollisionCount : DInt := 0;
+   Status_Text : String[80] := 'Ready - Power and Free simulation';
+
+   Io_LoadDone : Bool := FALSE;
+   Io_BuildDone : Bool := FALSE;
+   Io_UnloadDone : Bool := FALSE;
+   Out_LoadStart : Bool := FALSE;
+   Out_BuildStart : Bool := FALSE;
+   Out_UnloadStart : Bool := FALSE;
+   Out_MovePulse : Bool := FALSE;
+   Out_ResetPlant : Bool := FALSE;
+
+   Zones : Array[1..12] of "UDT_Zone";
+   Carriers : Array[1..3] of "UDT_Carrier";
+   Stations : Array[1..3] of "UDT_Station";
+
+   Test_Active : Bool := FALSE;
+   Test_Passed : Bool := FALSE;
+   Test_Failed : Bool := FALSE;
+   Test_Step : Int := 0;
+   Test_LoadObserved : Bool := FALSE;
+   Test_BuildObserved : Bool := FALSE;
+   Test_UnloadObserved : Bool := FALSE;
+   Test_IndependentFlowObserved : Bool := FALSE;
+   Test_FaultRecoveryObserved : Bool := FALSE;
+   Test_ManualStepObserved : Bool := FALSE;
+   Test_Message : String[80] := 'Self-test not run';
+END_VAR
+BEGIN
+END_DATA_BLOCK

@@ -1,0 +1,15 @@
+DATA_BLOCK "FB_PowerFree_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+"FB_PowerFree"
+BEGIN
+END_DATA_BLOCK
+
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_TEMP
+END_VAR
+BEGIN
+   "FB_PowerFree_DB"();
+END_ORGANIZATION_BLOCK

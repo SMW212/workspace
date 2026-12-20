@@ -1,0 +1,19 @@
+DEMO_PnF generation verification
+Generated: 2026-08-15T18:59:27.5377485+02:00
+PLC compile state: Warning
+PLC errors: 0
+PLC warnings: 1
+HMI compile state: Error
+HMI errors: 2
+HMI warnings: 0
+HMI screens: Overview, Alarms
+HMI tags: 85 PowerTags for controller, 12 zones, 3 carriers, 3 stations, and self-test
+Archive: C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\output\DEMO_PnF.zap21
+Archive exists: True
+Host behavioral model: PASS
+Host behavioral model report: C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\output\model-verification.txt
+PLCSIM Advanced installed: True
+PLCSIM Advanced automation API available: False
+PLC runtime self-test: NOT RUN - PLCSIM Advanced UI is installed but no automation API/download session is available
+Unified connection: set the PLC host address to the PLCSIM Advanced virtual Ethernet address in TIA Portal
+Unified note: if password-policy errors remain, set matching runtime password and confirmation in TIA Portal, then compile again.

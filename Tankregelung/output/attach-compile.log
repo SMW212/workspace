@@ -1,0 +1,18 @@
+Attaching to pid 20904 | C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\TiaProject\Tankregelung\Tankregelung\Tankregelung.ap21
+Project: C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\TiaProject\Tankregelung\Tankregelung\Tankregelung.ap21
+PLC compile: Success, errors=0, warnings=0
+PLC Information: PLC_1 | 
+PLC   Information: Hardware configuration | 
+PLC   Information: Program blocks | 
+PLC Success:  | Compiling finished (errors: 0; warnings: 0)
+HMI software marked as modified; start screen restored to Tank_Overview.
+HMI compile: Success, errors=0, warnings=0
+HMI Information: HMI_Unified_PC | 
+HMI   Information: Hardware configuration | 
+HMI   Information: HMI_RT_1 | 
+HMI Success:  | Compiling finished (errors: 0; warnings: 0)
+Project saved.
+Archived project: C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\Tankregelung.zap21
+RESULT PLC errors=0 warnings=0
+RESULT HMI errors=0 warnings=0
+Log written to C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\attach-compile.log

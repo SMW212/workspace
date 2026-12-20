@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "hLCsVardosI=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\mueller-winkelmann\\Documents\\workspace\\DEMO_PnF\\generator\\DemoPnfGenerator.csproj",
+  "expectedPackageFiles": [
+    "C:\\Temp\\cursor-sandbox-cache\\3858040a2862ca313693725b001e8012\\nuget\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Temp\\cursor-sandbox-cache\\3858040a2862ca313693725b001e8012\\nuget\\microsoft.netframework.referenceassemblies.net48\\1.0.3\\microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

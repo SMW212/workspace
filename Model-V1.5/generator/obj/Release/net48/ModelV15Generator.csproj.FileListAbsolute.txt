@@ -1,0 +1,10 @@
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\bin\Release\net48\ModelV15Generator.exe.config
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\bin\Release\net48\ModelV15Generator.exe
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\bin\Release\net48\ModelV15Generator.pdb
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\obj\Release\net48\ModelV15Generator.csproj.AssemblyReference.cache
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\obj\Release\net48\ModelV15Generator.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\obj\Release\net48\ModelV15Generator.AssemblyInfoInputs.cache
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\obj\Release\net48\ModelV15Generator.AssemblyInfo.cs
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\obj\Release\net48\ModelV15Generator.csproj.CoreCompileInputs.cache
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\obj\Release\net48\ModelV15Generator.exe
+C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\obj\Release\net48\ModelV15Generator.pdb

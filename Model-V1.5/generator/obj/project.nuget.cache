@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "8b2moIBAutI=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\mueller-winkelmann\\Documents\\workspace\\Model-V1.5\\generator\\ModelV15Generator.csproj",
+  "expectedPackageFiles": [
+    "C:\\Temp\\cursor-sandbox-cache\\a623dbc19277fd42605c255a6c6a0826\\nuget\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Temp\\cursor-sandbox-cache\\a623dbc19277fd42605c255a6c6a0826\\nuget\\microsoft.netframework.referenceassemblies.net48\\1.0.3\\microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

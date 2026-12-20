@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = ModelV15Generator
+build_property.ProjectDir = C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\generator\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 
