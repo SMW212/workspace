@@ -1,0 +1,385 @@
+﻿// Model V1.5 - generated combined TIA Portal V21 source
+// Modify plc/*.scl and run scripts/build-scl.ps1.
+
+// --- 01_types.scl ---
+TYPE "UDT_PF_Segment"
+VERSION : 0.1
+   STRUCT
+      Occupied : Bool;
+      Running : Bool;
+      Ready : Bool;
+      Fault : Bool;
+      IsStation : Bool;
+      ProductId : DInt;
+      HoldTicks : Int;
+   END_STRUCT;
+END_TYPE
+
+TYPE "UDT_PF_Switch"
+VERSION : 0.1
+   STRUCT
+      Position : Bool;
+      Ready : Bool;
+      Fault : Bool;
+      ProductPresent : Bool;
+   END_STRUCT;
+END_TYPE
+
+TYPE "UDT_PF_Station"
+VERSION : 0.1
+   STRUCT
+      Active : Bool;
+      Ready : Bool;
+      Fault : Bool;
+      SegmentNo : Int;
+      ProcessTicks : Int;
+   END_STRUCT;
+END_TYPE
+
+// --- 02_equipment.scl ---
+FUNCTION_BLOCK "FB_PF_Segment"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+   Enable : Bool;
+   Occupied : Bool;
+   FaultInject : Bool;
+END_VAR
+VAR_OUTPUT
+   Running : Bool;
+   Ready : Bool;
+   Fault : Bool;
+END_VAR
+BEGIN
+   #Fault := #FaultInject;
+   #Ready := NOT #Fault;
+   #Running := #Enable AND #Ready AND #Occupied;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK "FB_PF_Switch"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+   Enable : Bool;
+   RouteRequest : Bool;
+   ProductPresent : Bool;
+   FaultInject : Bool;
+END_VAR
+VAR_OUTPUT
+   Position : Bool;
+   Ready : Bool;
+   Fault : Bool;
+END_VAR
+BEGIN
+   #Fault := #FaultInject;
+   #Ready := NOT #Fault;
+   IF #Enable AND #Ready THEN
+      #Position := #RouteRequest;
+   END_IF;
+END_FUNCTION_BLOCK
+
+// --- 03_hmi_db.scl ---
+DATA_BLOCK "DB_PowerFree"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR
+   // Operator commands
+   Cmd_Start : Bool := FALSE;
+   Cmd_Stop : Bool := FALSE;
+   Cmd_Reset : Bool := FALSE;
+   Cmd_Auto : Bool := TRUE;
+   Cmd_Manual : Bool := FALSE;
+   Cmd_Step : Bool := FALSE;
+   Cmd_Acknowledge : Bool := FALSE;
+
+   // Simulation controls
+   Sim_Enable : Bool := TRUE;
+   Sim_AutoInfeed : Bool := TRUE;
+   Sim_InfeedLeft : Bool := FALSE;
+   Sim_InfeedRight : Bool := FALSE;
+   Sim_FaultSegment : Int := 0;
+   Sim_FaultSwitch : Int := 0;
+   Sim_MoveInterval : Time := T#750ms;
+
+   // Plant status
+   Status_Running : Bool := FALSE;
+   Status_Auto : Bool := TRUE;
+   Status_Manual : Bool := FALSE;
+   Status_Fault : Bool := FALSE;
+   Status_Ready : Bool := TRUE;
+   Status_MovePulse : Bool := FALSE;
+   Status_ActiveProducts : Int := 0;
+   Status_CompletedProducts : DInt := 0;
+   Status_RejectedProducts : DInt := 0;
+   Status_NextProductId : DInt := 1;
+   Status_Text : String[80] := 'Ready - simulation';
+
+   // Power & Free model
+   Segments : Array[1..42] of "UDT_PF_Segment";
+   Switches : Array[1..6] of "UDT_PF_Switch";
+   Stations : Array[1..10] of "UDT_PF_Station";
+END_VAR
+BEGIN
+END_DATA_BLOCK
+
+// --- 04_power_free.scl ---
+FUNCTION_BLOCK "FB_PowerFree"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR
+   MoveTimer : TON;
+   PrevStart : Bool;
+   PrevStop : Bool;
+   PrevReset : Bool;
+   PrevStep : Bool;
+   InfeedDivider : Int;
+END_VAR
+VAR_TEMP
+   i : Int;
+   TargetTicks : Int;
+   ActiveCount : Int;
+   MoveRequest : Bool;
+   AutoFeedRequest : Bool;
+END_VAR
+BEGIN
+   // Edge-operated commands keep the HMI buttons momentary.
+   IF "DB_PowerFree".Cmd_Start AND NOT #PrevStart THEN
+      "DB_PowerFree".Status_Running := TRUE;
+   END_IF;
+
+   IF "DB_PowerFree".Cmd_Stop AND NOT #PrevStop THEN
+      "DB_PowerFree".Status_Running := FALSE;
+   END_IF;
+
+   IF "DB_PowerFree".Cmd_Reset AND NOT #PrevReset THEN
+      "DB_PowerFree".Status_Running := FALSE;
+      "DB_PowerFree".Status_CompletedProducts := 0;
+      "DB_PowerFree".Status_RejectedProducts := 0;
+      "DB_PowerFree".Status_NextProductId := 1;
+      "DB_PowerFree".Sim_FaultSegment := 0;
+      "DB_PowerFree".Sim_FaultSwitch := 0;
+      FOR #i := 1 TO 42 DO
+         "DB_PowerFree".Segments[#i].Occupied := FALSE;
+         "DB_PowerFree".Segments[#i].ProductId := 0;
+         "DB_PowerFree".Segments[#i].HoldTicks := 0;
+      END_FOR;
+   END_IF;
+
+   #PrevStart := "DB_PowerFree".Cmd_Start;
+   #PrevStop := "DB_PowerFree".Cmd_Stop;
+   #PrevReset := "DB_PowerFree".Cmd_Reset;
+
+   // Mode arbitration.
+   IF "DB_PowerFree".Cmd_Auto THEN
+      "DB_PowerFree".Status_Auto := TRUE;
+      "DB_PowerFree".Status_Manual := FALSE;
+   ELSIF "DB_PowerFree".Cmd_Manual THEN
+      "DB_PowerFree".Status_Auto := FALSE;
+      "DB_PowerFree".Status_Manual := TRUE;
+   END_IF;
+
+   // Fault injection is deliberately kept behind the simulation interface.
+   "DB_PowerFree".Status_Fault := FALSE;
+   FOR #i := 1 TO 42 DO
+      "DB_PowerFree".Segments[#i].Fault :=
+         ("DB_PowerFree".Sim_FaultSegment = #i);
+      "DB_PowerFree".Segments[#i].Ready :=
+         NOT "DB_PowerFree".Segments[#i].Fault;
+      IF "DB_PowerFree".Segments[#i].Fault THEN
+         "DB_PowerFree".Status_Fault := TRUE;
+      END_IF;
+   END_FOR;
+
+   FOR #i := 1 TO 6 DO
+      "DB_PowerFree".Switches[#i].Fault :=
+         ("DB_PowerFree".Sim_FaultSwitch = #i);
+      "DB_PowerFree".Switches[#i].Ready :=
+         NOT "DB_PowerFree".Switches[#i].Fault;
+      IF "DB_PowerFree".Switches[#i].Fault THEN
+         "DB_PowerFree".Status_Fault := TRUE;
+      END_IF;
+   END_FOR;
+
+   IF "DB_PowerFree".Cmd_Acknowledge THEN
+      "DB_PowerFree".Sim_FaultSegment := 0;
+      "DB_PowerFree".Sim_FaultSwitch := 0;
+   END_IF;
+
+   IF "DB_PowerFree".Status_Fault THEN
+      "DB_PowerFree".Status_Running := FALSE;
+   END_IF;
+   "DB_PowerFree".Status_Ready := NOT "DB_PowerFree".Status_Fault;
+
+   // One move pulse per configured interval in Auto, or one pulse per Step edge in Manual.
+   #MoveTimer(
+      IN := "DB_PowerFree".Status_Running
+            AND "DB_PowerFree".Status_Auto
+            AND "DB_PowerFree".Sim_Enable
+            AND NOT "DB_PowerFree".Status_MovePulse,
+      PT := "DB_PowerFree".Sim_MoveInterval);
+
+   #MoveRequest := #MoveTimer.Q;
+   IF "DB_PowerFree".Status_Manual
+      AND "DB_PowerFree".Cmd_Step
+      AND NOT #PrevStep THEN
+      #MoveRequest := TRUE;
+   END_IF;
+   #PrevStep := "DB_PowerFree".Cmd_Step;
+   "DB_PowerFree".Status_MovePulse := #MoveRequest;
+
+   IF #MoveRequest THEN
+      // Process dwell countdown.
+      FOR #i := 1 TO 42 DO
+         IF "DB_PowerFree".Segments[#i].HoldTicks > 0 THEN
+            "DB_PowerFree".Segments[#i].HoldTicks :=
+               "DB_PowerFree".Segments[#i].HoldTicks - 1;
+         END_IF;
+      END_FOR;
+
+      // Product at the last segment leaves the system.
+      IF "DB_PowerFree".Segments[42].Occupied
+         AND ("DB_PowerFree".Segments[42].HoldTicks = 0) THEN
+         "DB_PowerFree".Segments[42].Occupied := FALSE;
+         "DB_PowerFree".Segments[42].ProductId := 0;
+         "DB_PowerFree".Status_CompletedProducts :=
+            "DB_PowerFree".Status_CompletedProducts + 1;
+      END_IF;
+
+      // Back-to-front transfer prevents a product moving more than once per pulse.
+      FOR #i := 42 TO 2 BY -1 DO
+         IF NOT "DB_PowerFree".Segments[#i].Occupied
+            AND "DB_PowerFree".Segments[#i - 1].Occupied
+            AND ("DB_PowerFree".Segments[#i - 1].HoldTicks = 0)
+            AND "DB_PowerFree".Segments[#i].Ready THEN
+
+            "DB_PowerFree".Segments[#i].Occupied := TRUE;
+            "DB_PowerFree".Segments[#i].ProductId :=
+               "DB_PowerFree".Segments[#i - 1].ProductId;
+            "DB_PowerFree".Segments[#i - 1].Occupied := FALSE;
+            "DB_PowerFree".Segments[#i - 1].ProductId := 0;
+
+            // Inferred process stations and buffer dwell times.
+            #TargetTicks := 0;
+            CASE #i OF
+               8:  #TargetTicks := 4;  // Strahlkabine
+               13: #TargetTicks := 6;  // Backen
+               15: #TargetTicks := 2;  // FlashOff
+               16: #TargetTicks := 3;  // NTO
+               17: #TargetTicks := 3;  // KTU
+               23: #TargetTicks := 2;  // Multi
+               25: #TargetTicks := 2;  // Muro
+               31: #TargetTicks := 5;  // HTO
+               35: #TargetTicks := 3;  // ARK1
+               36: #TargetTicks := 3;  // ARK2
+            END_CASE;
+            "DB_PowerFree".Segments[#i].HoldTicks := #TargetTicks;
+         END_IF;
+      END_FOR;
+
+      // Automatic infeed is throttled to preserve visible gaps.
+      #InfeedDivider := #InfeedDivider + 1;
+      #AutoFeedRequest :=
+         "DB_PowerFree".Status_Auto
+         AND "DB_PowerFree".Sim_AutoInfeed
+         AND (#InfeedDivider >= 4);
+
+      IF (#AutoFeedRequest OR "DB_PowerFree".Sim_InfeedLeft)
+         AND NOT "DB_PowerFree".Segments[1].Occupied THEN
+         "DB_PowerFree".Segments[1].Occupied := TRUE;
+         "DB_PowerFree".Segments[1].ProductId :=
+            "DB_PowerFree".Status_NextProductId;
+         "DB_PowerFree".Status_NextProductId :=
+            "DB_PowerFree".Status_NextProductId + 1;
+         #InfeedDivider := 0;
+      END_IF;
+
+      // The right infeed enters after switch 3 in this demonstrator.
+      IF "DB_PowerFree".Sim_InfeedRight
+         AND NOT "DB_PowerFree".Segments[22].Occupied THEN
+         "DB_PowerFree".Segments[22].Occupied := TRUE;
+         "DB_PowerFree".Segments[22].ProductId :=
+            "DB_PowerFree".Status_NextProductId;
+         "DB_PowerFree".Status_NextProductId :=
+            "DB_PowerFree".Status_NextProductId + 1;
+      END_IF;
+   END_IF;
+
+   // Map process-station status.
+   "DB_PowerFree".Stations[1].SegmentNo := 8;
+   "DB_PowerFree".Stations[2].SegmentNo := 13;
+   "DB_PowerFree".Stations[3].SegmentNo := 15;
+   "DB_PowerFree".Stations[4].SegmentNo := 16;
+   "DB_PowerFree".Stations[5].SegmentNo := 17;
+   "DB_PowerFree".Stations[6].SegmentNo := 23;
+   "DB_PowerFree".Stations[7].SegmentNo := 25;
+   "DB_PowerFree".Stations[8].SegmentNo := 31;
+   "DB_PowerFree".Stations[9].SegmentNo := 35;
+   "DB_PowerFree".Stations[10].SegmentNo := 36;
+   FOR #i := 1 TO 10 DO
+      "DB_PowerFree".Stations[#i].Active :=
+         "DB_PowerFree".Segments["DB_PowerFree".Stations[#i].SegmentNo].Occupied
+         AND ("DB_PowerFree".Segments["DB_PowerFree".Stations[#i].SegmentNo].HoldTicks > 0);
+      "DB_PowerFree".Stations[#i].Ready :=
+         "DB_PowerFree".Segments["DB_PowerFree".Stations[#i].SegmentNo].Ready;
+      "DB_PowerFree".Stations[#i].Fault :=
+         "DB_PowerFree".Segments["DB_PowerFree".Stations[#i].SegmentNo].Fault;
+      "DB_PowerFree".Stations[#i].ProcessTicks :=
+         "DB_PowerFree".Segments["DB_PowerFree".Stations[#i].SegmentNo].HoldTicks;
+   END_FOR;
+
+   // Six distributor indicators follow products at their inferred junction segments.
+   "DB_PowerFree".Switches[1].ProductPresent := "DB_PowerFree".Segments[4].Occupied;
+   "DB_PowerFree".Switches[2].ProductPresent := "DB_PowerFree".Segments[10].Occupied;
+   "DB_PowerFree".Switches[3].ProductPresent := "DB_PowerFree".Segments[20].Occupied;
+   "DB_PowerFree".Switches[4].ProductPresent := "DB_PowerFree".Segments[27].Occupied;
+   "DB_PowerFree".Switches[5].ProductPresent := "DB_PowerFree".Segments[33].Occupied;
+   "DB_PowerFree".Switches[6].ProductPresent := "DB_PowerFree".Segments[39].Occupied;
+   "DB_PowerFree".Switches[1].Position := ("DB_PowerFree".Segments[4].ProductId MOD 2) = 0;
+   "DB_PowerFree".Switches[2].Position := ("DB_PowerFree".Segments[10].ProductId MOD 2) = 0;
+   "DB_PowerFree".Switches[3].Position := ("DB_PowerFree".Segments[20].ProductId MOD 2) = 0;
+   "DB_PowerFree".Switches[4].Position := ("DB_PowerFree".Segments[27].ProductId MOD 2) = 0;
+   "DB_PowerFree".Switches[5].Position := ("DB_PowerFree".Segments[33].ProductId MOD 2) = 0;
+   "DB_PowerFree".Switches[6].Position := ("DB_PowerFree".Segments[39].ProductId MOD 2) = 0;
+
+   // Aggregate state for the HMI.
+   #ActiveCount := 0;
+   FOR #i := 1 TO 42 DO
+      "DB_PowerFree".Segments[#i].Running :=
+         "DB_PowerFree".Status_Running
+         AND "DB_PowerFree".Segments[#i].Occupied
+         AND "DB_PowerFree".Segments[#i].Ready;
+      IF "DB_PowerFree".Segments[#i].Occupied THEN
+         #ActiveCount := #ActiveCount + 1;
+      END_IF;
+   END_FOR;
+   "DB_PowerFree".Status_ActiveProducts := #ActiveCount;
+
+   IF "DB_PowerFree".Status_Fault THEN
+      "DB_PowerFree".Status_Text := 'Fault - acknowledge or reset';
+   ELSIF "DB_PowerFree".Status_Running
+      AND "DB_PowerFree".Status_Auto THEN
+      "DB_PowerFree".Status_Text := 'Automatic simulation running';
+   ELSIF "DB_PowerFree".Status_Manual THEN
+      "DB_PowerFree".Status_Text := 'Manual mode - use Step';
+   ELSE
+      "DB_PowerFree".Status_Text := 'Ready - stopped';
+   END_IF;
+END_FUNCTION_BLOCK
+
+// --- 05_instances_and_main.scl ---
+DATA_BLOCK "FB_PowerFree_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+"FB_PowerFree"
+BEGIN
+END_DATA_BLOCK
+
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_TEMP
+END_VAR
+BEGIN
+   "FB_PowerFree_DB"();
+END_ORGANIZATION_BLOCK
+

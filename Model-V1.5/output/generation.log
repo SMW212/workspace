@@ -1,0 +1,16 @@
+19:30:03 Starting TIA Portal V21 in mode: WithUserInterface
+19:33:24 Created project: C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\output\TiaProject\Model V1.5\Model V1.5.ap21
+19:33:54 Created PLCSIM Advanced target: OrderNumber:6ES7 516-3AP03-0AB0/V4.0
+19:33:56 CPU master-secret state before reset: WithoutPassword
+19:33:57 Configured the documented simulation-only PLC master-secret password.
+19:34:11 Imported and generated PLC source: C:\Users\mueller-winkelmann\Documents\workspace\Model-V1.5\output\Model_V1_5.scl
+19:34:15 PLC compile: Error, errors=1, warnings=1
+19:34:15 PLC Error: PLC_1 | 
+19:34:15 PLC   Error: Hardware configuration | 
+19:34:15 PLC     Error: PLC_Model_V1_5 |  
+19:34:15 PLC       Error: Profilschiene_0 |  
+19:34:15 PLC         Error: PLC_1 |  
+19:34:15 PLC           Error: Users and roles | At least one user must have the following runtime right: Full access
+19:34:15 PLC           Warning: CPU-Display_1 |  
+19:34:15 PLC             Warning:  | The S7-1500 CPU display does not contain any password protection.
+19:34:15 PLC Error:  | Compiling finished (errors: 1; warnings: 1)

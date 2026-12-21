@@ -1,0 +1,86 @@
+<Window
+    x:Class="HmiConnectionStartup.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="HMI-Verbindungsstart">
+    <Grid x:Name="RootGrid" Padding="24" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="4">
+            <TextBlock
+                FontSize="24"
+                FontWeight="SemiBold"
+                Text="HMI-Verbindung beim Runtime-Start" />
+            <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Liest und ändert ausschließlich DisabledAtStartup für HMI_Verbindung_1." />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Spacing="6">
+            <TextBlock FontWeight="SemiBold" Text="Geöffnetes TIA-Portal-Projekt" />
+            <ComboBox
+                x:Name="PortalComboBox"
+                HorizontalAlignment="Stretch"
+                PlaceholderText="TIA-Portal-Projekt auswählen" />
+            <Button
+                x:Name="RefreshButton"
+                HorizontalAlignment="Left"
+                Click="RefreshButton_Click"
+                Content="Projektliste aktualisieren" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="6">
+            <Button
+                x:Name="ReadButton"
+                HorizontalAlignment="Left"
+                Click="ReadButton_Click"
+                Content="Wert aus Projekt lesen" />
+            <TextBlock
+                x:Name="ProjectDetailsText"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Border
+            Grid.Row="3"
+            Padding="12"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="6">
+            <StackPanel Spacing="8">
+                <CheckBox
+                    x:Name="DisabledAtStartupCheckBox"
+                    IsEnabled="False"
+                    Content="Verbindung beim Startup aktivieren" />
+                <TextBlock
+                    x:Name="ValueText"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="Noch nicht aus dem Projekt gelesen." />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="5" Spacing="8">
+            <Button
+                x:Name="SaveFalseButton"
+                HorizontalAlignment="Left"
+                IsEnabled="False"
+                Click="SaveFalseButton_Click"
+                Content="Geänderten Wert speichern?" />
+            <TextBlock
+                x:Name="StatusText"
+                TextWrapping="Wrap" />
+            <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Das Speichern ändert das geöffnete Projekt. Für die Runtime-Wirkung muss die HMI anschließend übersetzt und auf das Gerät geladen werden."
+                TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</Window>

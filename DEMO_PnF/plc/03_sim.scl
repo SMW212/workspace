@@ -1,0 +1,687 @@
+FUNCTION "FC_PnF_HmiRead" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+BEGIN
+   "DB_PnF".Cmd_Start := %M0.0;
+   "DB_PnF".Cmd_Stop := %M0.1;
+   "DB_PnF".Cmd_Reset := %M0.2;
+   "DB_PnF".Cmd_Auto := %M0.3;
+   "DB_PnF".Cmd_Manual := %M0.4;
+   "DB_PnF".Cmd_Step := %M0.5;
+   "DB_PnF".Cmd_Acknowledge := %M0.6;
+   "DB_PnF".Cmd_RunSelfTest := %M0.7;
+   "DB_PnF".Sim_FaultZone := WORD_TO_INT(%MW2);
+   "DB_PnF".Sim_FaultStation := WORD_TO_INT(%MW4);
+   "DB_PnF".Sim_JamCarrier := WORD_TO_INT(%MW6);
+END_FUNCTION
+
+FUNCTION "FC_PnF_HmiWrite" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+BEGIN
+   %MW2 := INT_TO_WORD("DB_PnF".Sim_FaultZone);
+   %MW4 := INT_TO_WORD("DB_PnF".Sim_FaultStation);
+   %MW6 := INT_TO_WORD("DB_PnF".Sim_JamCarrier);
+   %M10.0 := "DB_PnF".Status_Running;
+   %M10.1 := "DB_PnF".Status_Auto;
+   %M10.2 := "DB_PnF".Status_Manual;
+   %M10.3 := "DB_PnF".Status_Fault;
+   %M10.4 := "DB_PnF".Status_Ready;
+   %M10.5 := "DB_PnF".Status_Blocked;
+   %M11.0 := "DB_PnF".Test_Active;
+   %M11.1 := "DB_PnF".Test_Passed;
+   %M11.2 := "DB_PnF".Test_Failed;
+
+   %MW30 := INT_TO_WORD("DB_PnF".Status_LoadedProducts);
+   %MW32 := INT_TO_WORD("DB_PnF".Status_BuiltProducts);
+   %MD34 := DINT_TO_DWORD("DB_PnF".Status_CompletedProducts);
+   %MD38 := DINT_TO_DWORD("DB_PnF".Status_CollisionCount);
+   %MW42 := INT_TO_WORD("DB_PnF".Test_Step);
+
+   %M20.0 := "DB_PnF".Zones[1].Occupied;
+   %M20.1 := "DB_PnF".Zones[2].Occupied;
+   %M20.2 := "DB_PnF".Zones[3].Occupied;
+   %M20.3 := "DB_PnF".Zones[4].Occupied;
+   %M20.4 := "DB_PnF".Zones[5].Occupied;
+   %M20.5 := "DB_PnF".Zones[6].Occupied;
+   %M20.6 := "DB_PnF".Zones[7].Occupied;
+   %M20.7 := "DB_PnF".Zones[8].Occupied;
+   %M21.0 := "DB_PnF".Zones[9].Occupied;
+   %M21.1 := "DB_PnF".Zones[10].Occupied;
+   %M21.2 := "DB_PnF".Zones[11].Occupied;
+   %M21.3 := "DB_PnF".Zones[12].Occupied;
+
+   %M22.0 := "DB_PnF".Zones[1].Fault;
+   %M22.1 := "DB_PnF".Zones[2].Fault;
+   %M22.2 := "DB_PnF".Zones[3].Fault;
+   %M22.3 := "DB_PnF".Zones[4].Fault;
+   %M22.4 := "DB_PnF".Zones[5].Fault;
+   %M22.5 := "DB_PnF".Zones[6].Fault;
+   %M22.6 := "DB_PnF".Zones[7].Fault;
+   %M22.7 := "DB_PnF".Zones[8].Fault;
+   %M23.0 := "DB_PnF".Zones[9].Fault;
+   %M23.1 := "DB_PnF".Zones[10].Fault;
+   %M23.2 := "DB_PnF".Zones[11].Fault;
+   %M23.3 := "DB_PnF".Zones[12].Fault;
+
+   %MW50 := INT_TO_WORD("DB_PnF".Zones[1].CarrierId);
+   %MW52 := INT_TO_WORD("DB_PnF".Zones[2].CarrierId);
+   %MW54 := INT_TO_WORD("DB_PnF".Zones[3].CarrierId);
+   %MW56 := INT_TO_WORD("DB_PnF".Zones[4].CarrierId);
+   %MW58 := INT_TO_WORD("DB_PnF".Zones[5].CarrierId);
+   %MW60 := INT_TO_WORD("DB_PnF".Zones[6].CarrierId);
+   %MW62 := INT_TO_WORD("DB_PnF".Zones[7].CarrierId);
+   %MW64 := INT_TO_WORD("DB_PnF".Zones[8].CarrierId);
+   %MW66 := INT_TO_WORD("DB_PnF".Zones[9].CarrierId);
+   %MW68 := INT_TO_WORD("DB_PnF".Zones[10].CarrierId);
+   %MW70 := INT_TO_WORD("DB_PnF".Zones[11].CarrierId);
+   %MW72 := INT_TO_WORD("DB_PnF".Zones[12].CarrierId);
+
+   %MW80 := INT_TO_WORD("DB_PnF".Carriers[1].Zone);
+   %MW82 := INT_TO_WORD("DB_PnF".Carriers[2].Zone);
+   %MW84 := INT_TO_WORD("DB_PnF".Carriers[3].Zone);
+   %M24.0 := "DB_PnF".Carriers[1].HasPart;
+   %M24.1 := "DB_PnF".Carriers[2].HasPart;
+   %M24.2 := "DB_PnF".Carriers[3].HasPart;
+   %M24.3 := "DB_PnF".Carriers[1].Built;
+   %M24.4 := "DB_PnF".Carriers[2].Built;
+   %M24.5 := "DB_PnF".Carriers[3].Built;
+   %M24.6 := "DB_PnF".Carriers[1].Held;
+   %M24.7 := "DB_PnF".Carriers[2].Held;
+   %M25.0 := "DB_PnF".Carriers[3].Held;
+
+   %MW90 := INT_TO_WORD("DB_PnF".Stations[1].State);
+   %MW92 := INT_TO_WORD("DB_PnF".Stations[2].State);
+   %MW94 := INT_TO_WORD("DB_PnF".Stations[3].State);
+   %MW96 := INT_TO_WORD("DB_PnF".Stations[1].CarrierId);
+   %MW98 := INT_TO_WORD("DB_PnF".Stations[2].CarrierId);
+   %MW100 := INT_TO_WORD("DB_PnF".Stations[3].CarrierId);
+   %M26.0 := "DB_PnF".Stations[1].Active;
+   %M26.1 := "DB_PnF".Stations[2].Active;
+   %M26.2 := "DB_PnF".Stations[3].Active;
+   %M26.3 := "DB_PnF".Stations[1].Fault;
+   %M26.4 := "DB_PnF".Stations[2].Fault;
+   %M26.5 := "DB_PnF".Stations[3].Fault;
+END_FUNCTION
+
+FUNCTION_BLOCK "FB_PnF_Control"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+VAR
+   MoveTimer : TON;
+   PrevStart : Bool;
+   PrevStop : Bool;
+   PrevReset : Bool;
+   PrevStep : Bool;
+END_VAR
+VAR_TEMP
+   i : Int;
+   CarrierId : Int;
+   MoveRequest : Bool;
+END_VAR
+BEGIN
+   "DB_PnF".Out_ResetPlant := FALSE;
+   "DB_PnF".Out_LoadStart := FALSE;
+   "DB_PnF".Out_BuildStart := FALSE;
+   "DB_PnF".Out_UnloadStart := FALSE;
+
+   IF "DB_PnF".Cmd_Auto THEN
+      "DB_PnF".Status_Auto := TRUE;
+      "DB_PnF".Status_Manual := FALSE;
+   ELSIF "DB_PnF".Cmd_Manual THEN
+      "DB_PnF".Status_Auto := FALSE;
+      "DB_PnF".Status_Manual := TRUE;
+   END_IF;
+
+   IF "DB_PnF".Cmd_Acknowledge THEN
+      "DB_PnF".Sim_FaultZone := 0;
+      "DB_PnF".Sim_FaultStation := 0;
+      "DB_PnF".Sim_JamCarrier := 0;
+      "DB_PnF".Status_SequenceFault := FALSE;
+      "DB_PnF".Status_InvariantFault := FALSE;
+   END_IF;
+
+   IF "DB_PnF".Cmd_Reset AND NOT #PrevReset THEN
+      "DB_PnF".Status_Running := FALSE;
+      "DB_PnF".Status_CompletedProducts := 0;
+      "DB_PnF".Status_CollisionCount := 0;
+      "DB_PnF".Status_SequenceFault := FALSE;
+      "DB_PnF".Status_InvariantFault := FALSE;
+      "DB_PnF".Sim_FaultZone := 0;
+      "DB_PnF".Sim_FaultStation := 0;
+      "DB_PnF".Sim_JamCarrier := 0;
+      "DB_PnF".Out_ResetPlant := TRUE;
+      FOR #i := 1 TO 3 DO
+         "DB_PnF".Stations[#i].State := 0;
+         "DB_PnF".Stations[#i].Active := FALSE;
+      END_FOR;
+   END_IF;
+
+   "DB_PnF".Status_Fault :=
+      ("DB_PnF".Sim_FaultZone <> 0)
+      OR ("DB_PnF".Sim_FaultStation <> 0)
+      OR ("DB_PnF".Sim_JamCarrier <> 0)
+      OR "DB_PnF".Status_SequenceFault
+      OR "DB_PnF".Status_InvariantFault;
+
+   IF "DB_PnF".Cmd_Start AND NOT #PrevStart
+      AND NOT "DB_PnF".Status_Fault THEN
+      "DB_PnF".Status_Running := TRUE;
+   END_IF;
+   IF "DB_PnF".Cmd_Stop AND NOT #PrevStop THEN
+      "DB_PnF".Status_Running := FALSE;
+   END_IF;
+   IF "DB_PnF".Status_Fault THEN
+      "DB_PnF".Status_Running := FALSE;
+   END_IF;
+
+   #PrevStart := "DB_PnF".Cmd_Start;
+   #PrevStop := "DB_PnF".Cmd_Stop;
+   #PrevReset := "DB_PnF".Cmd_Reset;
+
+   "DB_PnF".Stations[1].Zone := 1;
+   "DB_PnF".Stations[1].CycleTime := "DB_PnF".Config_LoadTime;
+   "DB_PnF".Stations[2].Zone := 5;
+   "DB_PnF".Stations[2].CycleTime := "DB_PnF".Config_BuildTime;
+   "DB_PnF".Stations[3].Zone := 9;
+   "DB_PnF".Stations[3].CycleTime := "DB_PnF".Config_UnloadTime;
+
+   FOR #i := 1 TO 3 DO
+      "DB_PnF".Carriers[#i].Held := FALSE;
+   END_FOR;
+
+   #CarrierId := "DB_PnF".Zones[1].CarrierId;
+   "DB_PnF".Stations[1].CarrierId := #CarrierId;
+   IF #CarrierId = 0 THEN
+      "DB_PnF".Stations[1].State := 0;
+   ELSIF "DB_PnF".Stations[1].State = 0 THEN
+      IF "DB_PnF".Carriers[#CarrierId].HasPart THEN
+         "DB_PnF".Stations[1].State := 2;
+      ELSE
+         "DB_PnF".Stations[1].State := 1;
+      END_IF;
+   END_IF;
+   IF "DB_PnF".Stations[1].State = 1 THEN
+      "DB_PnF".Stations[1].Active := TRUE;
+      "DB_PnF".Out_LoadStart := "DB_PnF".Status_Running;
+      "DB_PnF".Carriers[#CarrierId].Held := TRUE;
+      IF "DB_PnF".Io_LoadDone THEN
+         "DB_PnF".Stations[1].State := 2;
+         "DB_PnF".Carriers[#CarrierId].Held := FALSE;
+      END_IF;
+   ELSE
+      "DB_PnF".Stations[1].Active := FALSE;
+   END_IF;
+
+   #CarrierId := "DB_PnF".Zones[5].CarrierId;
+   "DB_PnF".Stations[2].CarrierId := #CarrierId;
+   IF #CarrierId = 0 THEN
+      "DB_PnF".Stations[2].State := 0;
+   ELSIF "DB_PnF".Stations[2].State = 0 THEN
+      IF NOT "DB_PnF".Carriers[#CarrierId].HasPart
+         OR "DB_PnF".Carriers[#CarrierId].Built THEN
+         "DB_PnF".Stations[2].State := 2;
+      ELSE
+         "DB_PnF".Stations[2].State := 1;
+      END_IF;
+   END_IF;
+   IF "DB_PnF".Stations[2].State = 1 THEN
+      "DB_PnF".Stations[2].Active := TRUE;
+      "DB_PnF".Out_BuildStart := "DB_PnF".Status_Running;
+      "DB_PnF".Carriers[#CarrierId].Held := TRUE;
+      IF "DB_PnF".Io_BuildDone THEN
+         "DB_PnF".Stations[2].State := 2;
+         "DB_PnF".Carriers[#CarrierId].Held := FALSE;
+      END_IF;
+   ELSE
+      "DB_PnF".Stations[2].Active := FALSE;
+   END_IF;
+
+   #CarrierId := "DB_PnF".Zones[9].CarrierId;
+   "DB_PnF".Stations[3].CarrierId := #CarrierId;
+   IF #CarrierId = 0 THEN
+      "DB_PnF".Stations[3].State := 0;
+   ELSIF "DB_PnF".Stations[3].State = 0 THEN
+      IF NOT "DB_PnF".Carriers[#CarrierId].HasPart THEN
+         "DB_PnF".Stations[3].State := 2;
+      ELSIF NOT "DB_PnF".Carriers[#CarrierId].Built THEN
+         "DB_PnF".Status_SequenceFault := TRUE;
+      ELSE
+         "DB_PnF".Stations[3].State := 1;
+      END_IF;
+   END_IF;
+   IF "DB_PnF".Stations[3].State = 1 THEN
+      "DB_PnF".Stations[3].Active := TRUE;
+      "DB_PnF".Out_UnloadStart := "DB_PnF".Status_Running;
+      "DB_PnF".Carriers[#CarrierId].Held := TRUE;
+      IF "DB_PnF".Io_UnloadDone THEN
+         "DB_PnF".Stations[3].State := 2;
+         "DB_PnF".Carriers[#CarrierId].Held := FALSE;
+      END_IF;
+   ELSE
+      "DB_PnF".Stations[3].Active := FALSE;
+   END_IF;
+
+   #MoveTimer(
+      IN := "DB_PnF".Status_Running
+            AND "DB_PnF".Status_Auto
+            AND "DB_PnF".Sim_Enable
+            AND NOT "DB_PnF".Status_MovePulse,
+      PT := "DB_PnF".Config_MoveInterval);
+
+   #MoveRequest := #MoveTimer.Q;
+   IF "DB_PnF".Status_Running
+      AND "DB_PnF".Status_Manual
+      AND "DB_PnF".Cmd_Step
+      AND NOT #PrevStep THEN
+      #MoveRequest := TRUE;
+   END_IF;
+   #PrevStep := "DB_PnF".Cmd_Step;
+   "DB_PnF".Status_MovePulse := #MoveRequest;
+   "DB_PnF".Out_MovePulse := #MoveRequest;
+   "DB_PnF".Status_Ready := NOT "DB_PnF".Status_Fault;
+
+   IF "DB_PnF".Status_Fault THEN
+      "DB_PnF".Status_Text := 'Fault - acknowledge or reset';
+   ELSIF "DB_PnF".Status_Running AND "DB_PnF".Status_Auto THEN
+      "DB_PnF".Status_Text := 'Automatic Power and Free simulation running';
+   ELSIF "DB_PnF".Status_Running AND "DB_PnF".Status_Manual THEN
+      "DB_PnF".Status_Text := 'Manual mode - press STEP to move carriers';
+   ELSE
+      "DB_PnF".Status_Text := 'Ready - stopped';
+   END_IF;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK "FB_PnF_PlantSim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+VAR
+   LoadTimer : TON;
+   BuildTimer : TON;
+   UnloadTimer : TON;
+   PrevLoadDone : Bool;
+   PrevBuildDone : Bool;
+   PrevUnloadDone : Bool;
+   Initialized : Bool;
+   InvariantReported : Bool;
+END_VAR
+VAR_TEMP
+   i : Int;
+   CarrierId : Int;
+   CurrentZone : Int;
+   TargetZone : Int;
+   LoadedCount : Int;
+   BuiltCount : Int;
+   Invalid : Bool;
+   OldCarrierAt : Array[1..12] of Int;
+   SeenZone : Array[1..12] of Bool;
+END_VAR
+BEGIN
+   IF NOT #Initialized OR "DB_PnF".Out_ResetPlant THEN
+      FOR #i := 1 TO 12 DO
+         "DB_PnF".Zones[#i].Occupied := FALSE;
+         "DB_PnF".Zones[#i].CarrierId := 0;
+         "DB_PnF".Zones[#i].Fault := FALSE;
+      END_FOR;
+      FOR #i := 1 TO 3 DO
+         "DB_PnF".Carriers[#i].Id := #i;
+         "DB_PnF".Carriers[#i].Zone := (#i * 4) MOD 12;
+         IF "DB_PnF".Carriers[#i].Zone = 0 THEN
+            "DB_PnF".Carriers[#i].Zone := 12;
+         END_IF;
+         "DB_PnF".Carriers[#i].HasPart := FALSE;
+         "DB_PnF".Carriers[#i].Built := FALSE;
+         "DB_PnF".Carriers[#i].Held := FALSE;
+         "DB_PnF".Carriers[#i].BlockedMoves := 0;
+         "DB_PnF".Carriers[#i].CompletedCycles := 0;
+         #CurrentZone := "DB_PnF".Carriers[#i].Zone;
+         "DB_PnF".Zones[#CurrentZone].Occupied := TRUE;
+         "DB_PnF".Zones[#CurrentZone].CarrierId := #i;
+      END_FOR;
+      "DB_PnF".Status_Blocked := FALSE;
+      "DB_PnF".Io_LoadDone := FALSE;
+      "DB_PnF".Io_BuildDone := FALSE;
+      "DB_PnF".Io_UnloadDone := FALSE;
+      #InvariantReported := FALSE;
+      #Initialized := TRUE;
+   END_IF;
+
+   FOR #i := 1 TO 12 DO
+      "DB_PnF".Zones[#i].Fault := ("DB_PnF".Sim_FaultZone = #i);
+   END_FOR;
+   FOR #i := 1 TO 3 DO
+      "DB_PnF".Stations[#i].Fault := ("DB_PnF".Sim_FaultStation = #i);
+   END_FOR;
+
+   #LoadTimer(
+      IN := "DB_PnF".Out_LoadStart AND "DB_PnF".Sim_Enable,
+      PT := "DB_PnF".Config_LoadTime);
+   #BuildTimer(
+      IN := "DB_PnF".Out_BuildStart AND "DB_PnF".Sim_Enable,
+      PT := "DB_PnF".Config_BuildTime);
+   #UnloadTimer(
+      IN := "DB_PnF".Out_UnloadStart AND "DB_PnF".Sim_Enable,
+      PT := "DB_PnF".Config_UnloadTime);
+
+   "DB_PnF".Io_LoadDone := #LoadTimer.Q AND NOT #PrevLoadDone;
+   "DB_PnF".Io_BuildDone := #BuildTimer.Q AND NOT #PrevBuildDone;
+   "DB_PnF".Io_UnloadDone := #UnloadTimer.Q AND NOT #PrevUnloadDone;
+   #PrevLoadDone := #LoadTimer.Q;
+   #PrevBuildDone := #BuildTimer.Q;
+   #PrevUnloadDone := #UnloadTimer.Q;
+
+   IF "DB_PnF".Io_LoadDone THEN
+      #CarrierId := "DB_PnF".Zones[1].CarrierId;
+      IF #CarrierId >= 1 AND #CarrierId <= 3 THEN
+         "DB_PnF".Carriers[#CarrierId].HasPart := TRUE;
+         "DB_PnF".Carriers[#CarrierId].Built := FALSE;
+      END_IF;
+   END_IF;
+   IF "DB_PnF".Io_BuildDone THEN
+      #CarrierId := "DB_PnF".Zones[5].CarrierId;
+      IF #CarrierId >= 1 AND #CarrierId <= 3
+         AND "DB_PnF".Carriers[#CarrierId].HasPart THEN
+         "DB_PnF".Carriers[#CarrierId].Built := TRUE;
+      END_IF;
+   END_IF;
+   IF "DB_PnF".Io_UnloadDone THEN
+      #CarrierId := "DB_PnF".Zones[9].CarrierId;
+      IF #CarrierId >= 1 AND #CarrierId <= 3
+         AND "DB_PnF".Carriers[#CarrierId].Built THEN
+         "DB_PnF".Carriers[#CarrierId].HasPart := FALSE;
+         "DB_PnF".Carriers[#CarrierId].Built := FALSE;
+         "DB_PnF".Carriers[#CarrierId].CompletedCycles :=
+            "DB_PnF".Carriers[#CarrierId].CompletedCycles + 1;
+         "DB_PnF".Status_CompletedProducts :=
+            "DB_PnF".Status_CompletedProducts + 1;
+      END_IF;
+   END_IF;
+
+   IF "DB_PnF".Out_MovePulse AND "DB_PnF".Sim_Enable THEN
+      FOR #i := 1 TO 12 DO
+         #OldCarrierAt[#i] := "DB_PnF".Zones[#i].CarrierId;
+      END_FOR;
+
+      FOR #i := 1 TO 3 DO
+         #CurrentZone := "DB_PnF".Carriers[#i].Zone;
+         #TargetZone := #CurrentZone + 1;
+         IF #TargetZone > 12 THEN
+            #TargetZone := 1;
+         END_IF;
+
+         IF NOT "DB_PnF".Carriers[#i].Held
+            AND ("DB_PnF".Sim_JamCarrier <> #i)
+            AND NOT "DB_PnF".Zones[#CurrentZone].Fault
+            AND NOT "DB_PnF".Zones[#TargetZone].Fault THEN
+            IF #OldCarrierAt[#TargetZone] = 0 THEN
+               "DB_PnF".Zones[#CurrentZone].Occupied := FALSE;
+               "DB_PnF".Zones[#CurrentZone].CarrierId := 0;
+               "DB_PnF".Zones[#TargetZone].Occupied := TRUE;
+               "DB_PnF".Zones[#TargetZone].CarrierId := #i;
+               "DB_PnF".Carriers[#i].Zone := #TargetZone;
+               "DB_PnF".Carriers[#i].BlockedMoves := 0;
+            ELSE
+               "DB_PnF".Carriers[#i].BlockedMoves :=
+                  "DB_PnF".Carriers[#i].BlockedMoves + 1;
+            END_IF;
+         END_IF;
+      END_FOR;
+   END_IF;
+
+   #LoadedCount := 0;
+   #BuiltCount := 0;
+   "DB_PnF".Status_Blocked := FALSE;
+   FOR #i := 1 TO 3 DO
+      IF "DB_PnF".Carriers[#i].HasPart THEN
+         #LoadedCount := #LoadedCount + 1;
+      END_IF;
+      IF "DB_PnF".Carriers[#i].Built THEN
+         #BuiltCount := #BuiltCount + 1;
+      END_IF;
+      IF "DB_PnF".Carriers[#i].BlockedMoves >=
+         "DB_PnF".Config_BlockedPulseLimit THEN
+         "DB_PnF".Status_Blocked := TRUE;
+      END_IF;
+   END_FOR;
+   "DB_PnF".Status_LoadedProducts := #LoadedCount;
+   "DB_PnF".Status_BuiltProducts := #BuiltCount;
+
+   #Invalid := FALSE;
+   FOR #i := 1 TO 12 DO
+      #SeenZone[#i] := FALSE;
+   END_FOR;
+   FOR #i := 1 TO 3 DO
+      #CurrentZone := "DB_PnF".Carriers[#i].Zone;
+      IF #CurrentZone < 1 OR #CurrentZone > 12 THEN
+         #Invalid := TRUE;
+      ELSE
+         IF #SeenZone[#CurrentZone] THEN
+            #Invalid := TRUE;
+         END_IF;
+         #SeenZone[#CurrentZone] := TRUE;
+         IF "DB_PnF".Zones[#CurrentZone].CarrierId <> #i THEN
+            #Invalid := TRUE;
+         END_IF;
+      END_IF;
+   END_FOR;
+   "DB_PnF".Status_InvariantFault := #Invalid;
+   IF #Invalid AND NOT #InvariantReported THEN
+      "DB_PnF".Status_CollisionCount :=
+         "DB_PnF".Status_CollisionCount + 1;
+   END_IF;
+   #InvariantReported := #Invalid;
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK "FB_PnF_SelfTest"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+VAR
+   PrevRun : Bool;
+   TestTimer : TON;
+   SavedMoveTime : Time;
+   SavedLoadTime : Time;
+   SavedBuildTime : Time;
+   SavedUnloadTime : Time;
+   PrevCarrierZone : Array[1..3] of Int;
+   ManualStartZones : Array[1..3] of Int;
+   RestorePending : Bool;
+END_VAR
+VAR_TEMP
+   i : Int;
+   Changed : Bool;
+END_VAR
+BEGIN
+   IF "DB_PnF".Cmd_RunSelfTest AND NOT #PrevRun
+      AND NOT "DB_PnF".Test_Active THEN
+      #SavedMoveTime := "DB_PnF".Config_MoveInterval;
+      #SavedLoadTime := "DB_PnF".Config_LoadTime;
+      #SavedBuildTime := "DB_PnF".Config_BuildTime;
+      #SavedUnloadTime := "DB_PnF".Config_UnloadTime;
+      #RestorePending := TRUE;
+      "DB_PnF".Config_MoveInterval := T#100ms;
+      "DB_PnF".Config_LoadTime := T#150ms;
+      "DB_PnF".Config_BuildTime := T#250ms;
+      "DB_PnF".Config_UnloadTime := T#150ms;
+      "DB_PnF".Test_Active := TRUE;
+      "DB_PnF".Test_Passed := FALSE;
+      "DB_PnF".Test_Failed := FALSE;
+      "DB_PnF".Test_LoadObserved := FALSE;
+      "DB_PnF".Test_BuildObserved := FALSE;
+      "DB_PnF".Test_UnloadObserved := FALSE;
+      "DB_PnF".Test_IndependentFlowObserved := FALSE;
+      "DB_PnF".Test_FaultRecoveryObserved := FALSE;
+      "DB_PnF".Test_ManualStepObserved := FALSE;
+      "DB_PnF".Test_Step := 1;
+      "DB_PnF".Test_Message := 'Resetting deterministic test';
+   END_IF;
+   #PrevRun := "DB_PnF".Cmd_RunSelfTest;
+
+   IF "DB_PnF".Test_Active THEN
+      "DB_PnF".Cmd_Reset := FALSE;
+      "DB_PnF".Cmd_Start := FALSE;
+      "DB_PnF".Cmd_Stop := FALSE;
+      "DB_PnF".Cmd_Auto := FALSE;
+      "DB_PnF".Cmd_Manual := FALSE;
+      "DB_PnF".Cmd_Step := FALSE;
+      "DB_PnF".Cmd_Acknowledge := FALSE;
+
+      #Changed := FALSE;
+      FOR #i := 1 TO 3 DO
+         IF "DB_PnF".Carriers[#i].Zone <> #PrevCarrierZone[#i]
+            AND #PrevCarrierZone[#i] <> 0 THEN
+            #Changed := TRUE;
+         END_IF;
+      END_FOR;
+      IF ("DB_PnF".Stations[1].Active
+         OR "DB_PnF".Stations[2].Active
+         OR "DB_PnF".Stations[3].Active)
+         AND #Changed THEN
+         "DB_PnF".Test_IndependentFlowObserved := TRUE;
+      END_IF;
+
+      CASE "DB_PnF".Test_Step OF
+         1:
+            "DB_PnF".Cmd_Reset := TRUE;
+            "DB_PnF".Cmd_Auto := TRUE;
+            "DB_PnF".Test_Step := 2;
+         2:
+            "DB_PnF".Cmd_Start := TRUE;
+            "DB_PnF".Test_Message := 'Running load, build and unload sequence';
+            "DB_PnF".Test_Step := 3;
+         3:
+            FOR #i := 1 TO 3 DO
+               IF "DB_PnF".Carriers[#i].HasPart THEN
+                  "DB_PnF".Test_LoadObserved := TRUE;
+               END_IF;
+               IF "DB_PnF".Carriers[#i].Built THEN
+                  "DB_PnF".Test_BuildObserved := TRUE;
+               END_IF;
+            END_FOR;
+            IF "DB_PnF".Status_CompletedProducts >= 1 THEN
+               "DB_PnF".Test_UnloadObserved := TRUE;
+               "DB_PnF".Sim_FaultZone := 3;
+               "DB_PnF".Test_Message := 'Verifying injected fault stop';
+               "DB_PnF".Test_Step := 4;
+            END_IF;
+         4:
+            IF "DB_PnF".Status_Fault
+               AND NOT "DB_PnF".Status_Running THEN
+               "DB_PnF".Cmd_Acknowledge := TRUE;
+               "DB_PnF".Test_Step := 5;
+            END_IF;
+         5:
+            IF NOT "DB_PnF".Status_Fault THEN
+               "DB_PnF".Cmd_Auto := TRUE;
+               "DB_PnF".Cmd_Start := TRUE;
+               "DB_PnF".Test_FaultRecoveryObserved := TRUE;
+               "DB_PnF".Test_Message := 'Verifying restart after fault';
+               "DB_PnF".Test_Step := 6;
+            END_IF;
+         6:
+            IF "DB_PnF".Status_CompletedProducts >= 2 THEN
+               "DB_PnF".Cmd_Stop := TRUE;
+               FOR #i := 1 TO 3 DO
+                  #ManualStartZones[#i] := "DB_PnF".Carriers[#i].Zone;
+               END_FOR;
+               "DB_PnF".Test_Message := 'Verifying manual single step';
+               "DB_PnF".Test_Step := 7;
+            END_IF;
+         7:
+            IF NOT "DB_PnF".Status_Running THEN
+               "DB_PnF".Cmd_Manual := TRUE;
+               "DB_PnF".Cmd_Start := TRUE;
+               "DB_PnF".Test_Step := 8;
+            END_IF;
+         8:
+            IF "DB_PnF".Status_Running
+               AND "DB_PnF".Status_Manual THEN
+               FOR #i := 1 TO 3 DO
+                  #ManualStartZones[#i] := "DB_PnF".Carriers[#i].Zone;
+               END_FOR;
+               "DB_PnF".Cmd_Step := TRUE;
+               "DB_PnF".Test_Step := 9;
+            END_IF;
+         9:
+            #Changed := FALSE;
+            FOR #i := 1 TO 3 DO
+               IF "DB_PnF".Carriers[#i].Zone <> #ManualStartZones[#i] THEN
+                  #Changed := TRUE;
+               END_IF;
+            END_FOR;
+            IF #Changed THEN
+               "DB_PnF".Test_ManualStepObserved := TRUE;
+               IF "DB_PnF".Test_LoadObserved
+                  AND "DB_PnF".Test_BuildObserved
+                  AND "DB_PnF".Test_UnloadObserved
+                  AND "DB_PnF".Test_IndependentFlowObserved
+                  AND "DB_PnF".Test_FaultRecoveryObserved
+                  AND NOT "DB_PnF".Status_InvariantFault
+                  AND ("DB_PnF".Status_CollisionCount = 0) THEN
+                  "DB_PnF".Test_Passed := TRUE;
+                  "DB_PnF".Test_Message := 'PASS - all automatic, fault and manual checks';
+               ELSE
+                  "DB_PnF".Test_Failed := TRUE;
+                  "DB_PnF".Test_Message := 'FAIL - one or more observations missing';
+               END_IF;
+               "DB_PnF".Cmd_Stop := TRUE;
+               "DB_PnF".Test_Active := FALSE;
+            ELSE
+               "DB_PnF".Test_Step := 8;
+            END_IF;
+      END_CASE;
+
+      FOR #i := 1 TO 3 DO
+         #PrevCarrierZone[#i] := "DB_PnF".Carriers[#i].Zone;
+      END_FOR;
+   END_IF;
+
+   #TestTimer(IN := "DB_PnF".Test_Active, PT := T#30s);
+   IF #TestTimer.Q THEN
+      "DB_PnF".Test_Active := FALSE;
+      "DB_PnF".Test_Failed := TRUE;
+      "DB_PnF".Test_Message := 'FAIL - self-test timeout';
+      "DB_PnF".Cmd_Stop := TRUE;
+   END_IF;
+
+   IF NOT "DB_PnF".Test_Active AND #RestorePending THEN
+      "DB_PnF".Config_MoveInterval := #SavedMoveTime;
+      "DB_PnF".Config_LoadTime := #SavedLoadTime;
+      "DB_PnF".Config_BuildTime := #SavedBuildTime;
+      "DB_PnF".Config_UnloadTime := #SavedUnloadTime;
+      #RestorePending := FALSE;
+   END_IF;
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "FB_PnF_Control_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+"FB_PnF_Control"
+BEGIN
+END_DATA_BLOCK
+
+DATA_BLOCK "FB_PnF_PlantSim_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+"FB_PnF_PlantSim"
+BEGIN
+END_DATA_BLOCK
+
+DATA_BLOCK "FB_PnF_SelfTest_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+"FB_PnF_SelfTest"
+BEGIN
+END_DATA_BLOCK
+
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+VAR_TEMP
+END_VAR
+BEGIN
+   "FC_PnF_HmiRead"();
+   "FB_PnF_SelfTest_DB"();
+   "FB_PnF_Control_DB"();
+   "FB_PnF_PlantSim_DB"();
+   "FC_PnF_HmiWrite"();
+END_ORGANIZATION_BLOCK

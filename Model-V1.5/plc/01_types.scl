@@ -1,0 +1,33 @@
+TYPE "UDT_PF_Segment"
+VERSION : 0.1
+   STRUCT
+      Occupied : Bool;
+      Running : Bool;
+      Ready : Bool;
+      Fault : Bool;
+      IsStation : Bool;
+      ProductId : DInt;
+      HoldTicks : Int;
+   END_STRUCT;
+END_TYPE
+
+TYPE "UDT_PF_Switch"
+VERSION : 0.1
+   STRUCT
+      Position : Bool;
+      Ready : Bool;
+      Fault : Bool;
+      ProductPresent : Bool;
+   END_STRUCT;
+END_TYPE
+
+TYPE "UDT_PF_Station"
+VERSION : 0.1
+   STRUCT
+      Active : Bool;
+      Ready : Bool;
+      Fault : Bool;
+      SegmentNo : Int;
+      ProcessTicks : Int;
+   END_STRUCT;
+END_TYPE

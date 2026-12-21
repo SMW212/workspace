@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "cxdIDpVvprk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\mueller-winkelmann\\Documents\\workspace\\Tankregelung\\generator\\TankregelungGenerator.csproj",
+  "expectedPackageFiles": [
+    "C:\\Temp\\cursor-sandbox-cache\\fb92006d95b8da31e12ae81fbc0c2275\\nuget\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Temp\\cursor-sandbox-cache\\fb92006d95b8da31e12ae81fbc0c2275\\nuget\\microsoft.netframework.referenceassemblies.net48\\1.0.3\\microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

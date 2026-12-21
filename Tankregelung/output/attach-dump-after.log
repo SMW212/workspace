@@ -1,0 +1,557 @@
+Running TIA Portal processes: 1
+  pid=20904 mode=WithUserInterface project=C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\TiaProject\Tankregelung\Tankregelung\Tankregelung.ap21
+Attaching to pid 20904
+Project: C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\TiaProject\Tankregelung\Tankregelung\Tankregelung.ap21
+
+DEVICE PLC_Tankregelung | System:Device.S71500
+  ITEM PLC_Tankregelung | type=- | slot=-
+    ALL ATTRIBUTES (10)
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      IsGsd = False | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Name = PLC_Tankregelung | access=ReadWrite | types=String
+      TypeIdentifier = System:Device.S71500 | access=Read | types=String
+      TypeIdentifierNormalized = System:Device.S71500 | access=Read | types=String
+      TypeName = S7-1500 station | access=Read | types=String
+      UnpluggedItems = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+  ITEM Profilschiene_0 | type=OrderNumber:6ES7 590-1***0-0AA0 | slot=0
+    ALL ATTRIBUTES (15)
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceImpl | access=Read | types=HardwareObject
+      FirmwareVersion =  | access=Read | types=String
+      IsBuiltIn = False | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Name = Profilschiene_0 | access=ReadWrite | types=String
+      OrderNumber = 6ES7 590-1***0-0AA0 | access=Read | types=String
+      PositionNumber = 0 | access=Read | types=Int32
+      TypeIdentifier = OrderNumber:6ES7 590-1***0-0AA0 | access=Read | types=String
+      TypeIdentifierNormalized = OrderNumber:6ES7590-1***0-0AA0 | access=Read | types=String
+      TypeName = Rack | access=Read | types=String
+  ITEM PLC_1 | type=OrderNumber:6ES7 516-3AP03-0AB0/V4.0 | slot=1
+    ALL ATTRIBUTES (73)
+      AdditionalInformation =  | access=ReadWrite | types=String
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      CentralAlarmManagement = True | access=ReadWrite | types=Boolean
+      Classification = CPU | access=Read | types=DeviceItemClassifications,Int64
+      ClockMemoryByte = False | access=ReadWrite | types=Boolean
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      CommunicationMode = 1 | access=ReadWrite | types=UInt32
+      ConfigurationControl = False | access=ReadWrite | types=Boolean
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      CycleCommunicationLoad = 20 | access=ReadWrite | types=UInt64
+      CycleEnableMinimumCycleTime = True | access=ReadWrite | types=Boolean
+      CycleMaximumCycleTime = 150 | access=ReadWrite | types=UInt64
+      CycleMinimumCycleTime = 1 | access=ReadWrite | types=UInt64
+      DetectLoadVoltageFailure = False | access=ReadWrite | types=Boolean
+      FirmwareVersion = V4.0 | access=Read | types=String
+      HostAndDomainnameActive = False | access=ReadWrite | types=Boolean
+      IPv4ForwardingActive = False | access=ReadWrite | types=Boolean
+      InstallationDate = 27.08.2026 14:44:34 | access=ReadWrite | types=DateTime
+      IsBuiltIn = False | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      IsochronousMode = False | access=ReadWrite | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      LocationIdentifier =  | access=ReadWrite | types=String
+      MultilingualSupportAdvanced = Siemens.Engineering.HW.CustomDataTypes.TableData | access=Read | types=TableData
+      Name = PLC_1 | access=ReadWrite | types=String
+      NetworkFaultsAsMaintenance = False | access=ReadWrite | types=Boolean
+      OpcUaPurchasedLicense = 0 | access=ReadWrite | types=UInt64
+      OrderNumber = 6ES7 516-3AP03-0AB0 | access=Read | types=String
+      PlantDesignation =  | access=ReadWrite | types=String
+      PlcAccessControlConfiguration = EnabledWithAccessControl | access=ReadWrite | types=PlcAccessControlConfiguration,Int32
+      PlcCommunicationCertificate = Siemens.Engineering.Security.Certificate | access=ReadWrite | types=Certificate
+      PnDnsConfigNameResolve = Deactivated | access=ReadWrite | types=PnDnsConfigNameResolve,Int32
+      PnDnsConfiguration = System.String[] | access=ReadWrite | types=String[]
+      PositionNumber = 1 | access=Read | types=Int32
+      ProDiagUsedLicenses = 0 | access=ReadWrite | types=UInt64
+      ProtectionIntervalForSummarizeOfSecurityEvents = 20 | access=ReadWrite | types=UInt64
+      ProtectionSummarizeSecurityEventsOnHighLoad = True | access=ReadWrite | types=Boolean
+      ProtectionUnitForSummarizeOfSecurityEvents = 2 | access=ReadWrite | types=UInt64
+      SNMPActive = False | access=ReadWrite | types=Boolean
+      SNMPConfigurationSource = 0 | access=ReadWrite | types=UInt32
+      SNMPReadOnlyActive = False | access=Read | types=Boolean
+      SNMPReadOnlyCommunityName = public | access=ReadWrite | types=String
+      SNMPReadWriteCommunityName = private | access=ReadWrite | types=String
+      SNMPSynchronizeActive = False | access=Read | types=Boolean
+      SendClock = 1 | access=Read | types=Single
+      ShortDesignation = CPU 1516-3 PN/DP | access=Read | types=String
+      StartupActionAfterPowerOn = 3 | access=ReadWrite | types=UInt64
+      StartupComparisonPresetToActualModule = 2 | access=ReadWrite | types=UInt64
+      StartupConfigurationTimeout = 60000 | access=ReadWrite | types=UInt64
+      SuppressDeactivatingSystemDiagnosticsAlarms = False | access=ReadWrite | types=Boolean
+      SysLogAutoAcceptClient = False | access=ReadWrite | types=Boolean
+      SysLogClientCertificateId = 0 | access=ReadWrite | types=UInt32
+      SysLogTrustedCertificateIds =  | access=ReadWrite | types=String
+      SystemMemoryByte = False | access=ReadWrite | types=Boolean
+      SystemPowerSupplyExternal = 1 | access=ReadWrite | types=UInt64
+      TimeOfDayActivateDaylightSavingTime = True | access=ReadWrite | types=Boolean
+      TimeOfDayDaylightSavingTimeOffset = 60 | access=ReadWrite | types=UInt64
+      TimeOfDayDaylightSavingTimeStartHour = 1 | access=ReadWrite | types=UInt64
+      TimeOfDayDaylightSavingTimeStartMonth = 3 | access=ReadWrite | types=UInt64
+      TimeOfDayDaylightSavingTimeStartWeek = 5 | access=ReadWrite | types=UInt64
+      TimeOfDayDaylightSavingTimeStartWeekday = 1 | access=ReadWrite | types=UInt64
+      TimeOfDayLocalTimeZone = 22 | access=ReadWrite | types=UInt64
+      TimeOfDayStandardTimeStartHour = 2 | access=ReadWrite | types=UInt64
+      TimeOfDayStandardTimeStartMonth = 10 | access=ReadWrite | types=UInt64
+      TimeOfDayStandardTimeStartWeek = 5 | access=ReadWrite | types=UInt64
+      TimeOfDayStandardTimeStartWeekday = 1 | access=ReadWrite | types=UInt64
+      TimeSynchronizationNtpV2 = 0 | access=ReadWrite | types=UInt32
+      TypeIdentifier = OrderNumber:6ES7 516-3AP03-0AB0/V4.0 | access=Read | types=String
+      TypeIdentifierNormalized = OrderNumber:6ES7516-3AP03-0AB0/V4.0 | access=Read | types=String
+      TypeName = CPU 1516-3 PN/DP | access=Read | types=String
+      UseFixedSystemDiagnosticsAlarmIds = True | access=ReadWrite | types=Boolean
+      WebserverActivate = False | access=ReadWrite | types=Boolean
+  ITEM Kartenleser/-schreiber_1 | type= | slot=4
+    ALL ATTRIBUTES (11)
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      DiagnosticsAgingSimaticMemoryCard = False | access=ReadWrite | types=Boolean
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Name = Kartenleser/-schreiber_1 | access=ReadWrite | types=String
+      PnSubslotNumber = 4 | access=Read | types=Int32
+      PositionNumber = 4 | access=Read | types=Int32
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+  ITEM CPU-Display_1 | type= | slot=3
+    ALL ATTRIBUTES (16)
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      DisplayDefaultLanguage = 0 | access=ReadWrite | types=UInt64
+      DisplayProtection = False | access=ReadWrite | types=Boolean
+      DisplayTimeToEnergySavingMode = 900 | access=ReadWrite | types=UInt64
+      DisplayTimeToStandbyMode = 1800 | access=ReadWrite | types=UInt64
+      DisplayUpdateInterval = 5 | access=ReadWrite | types=UInt64
+      DisplayWriteAccess = True | access=ReadWrite | types=Boolean
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Name = CPU-Display_1 | access=ReadWrite | types=String
+      PnSubslotNumber = 3 | access=Read | types=Int32
+      PositionNumber = 3 | access=Read | types=Int32
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+  ITEM OPC UA_1 | type= | slot=254
+    ALL ATTRIBUTES (15)
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Name = OPC UA_1 | access=ReadWrite | types=String
+      OpcUaApplicationName = SIMATIC.S7-1500.OPC-UA.Application:PLC_1 | access=Read | types=String
+      OpcUaClient = False | access=ReadWrite | types=Boolean
+      OpcUaExportArrayMembers = True | access=ReadWrite | types=Boolean
+      OpcUaServer = False | access=ReadWrite | types=Boolean
+      OpcUaServerCertificate = <null> | access=ReadWrite | types=Certificate
+      PnSubslotNumber = 254 | access=Read | types=Int32
+      PositionNumber = 254 | access=Read | types=Int32
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+  ITEM DP-Schnittstelle_1 | type= | slot=33280
+    NETWORK type=Profibus nodes=1
+      NODE X3 | address=2 | subnet=<none>
+        Address = 2 | access=ReadWrite
+    ALL ATTRIBUTES (17)
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      InterfaceOperatingMode = IoController | access=Read | types=InterfaceOperatingModes,Int32
+      InterfaceType = Profibus | access=Read | types=NetType,Int32
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Label = X3 | access=Read | types=String
+      Name = DP-Schnittstelle_1 | access=ReadWrite | types=String
+      PnSubslotNumber = 33280 | access=Read | types=Int32
+      PositionNumber = 33280 | access=Read | types=Int32
+      TimeOfDayTypeOfSynchronizationOnDp = 0 | access=ReadWrite | types=UInt64
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+  ITEM PROFINET-Schnittstelle_1 | type= | slot=32768
+    NETWORK type=Ethernet nodes=1
+      NODE X1 | address=192.168.0.19 | subnet=PN_Tankregelung
+        Address = 192.168.0.19 | access=ReadWrite
+    ALL ATTRIBUTES (37)
+      AlternativeRedundancy = True | access=ReadWrite | types=Boolean
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      CalculatedBandwidthForCyclicIoData = 0 | access=Read | types=Int32
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      DCPReadOnlyDefaultSettingActive = True | access=ReadWrite | types=Boolean
+      DeviceReplacementWithoutExchangeableMedium = True | access=ReadWrite | types=Boolean
+      DiagnosticsCommunicationError = False | access=ReadWrite | types=Boolean
+      IECV22LLDPMode = False | access=ReadWrite | types=Boolean
+      InterfaceOperatingMode = IoController | access=ReadWrite | types=InterfaceOperatingModes,Int32
+      InterfaceType = Ethernet | access=Read | types=NetType,Int32
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsIoController = True | access=Read | types=Boolean
+      IsIoDevice = False | access=ReadWrite | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      KeepAlivesInterval = 30 | access=ReadWrite | types=Int32
+      Label = X1 | access=Read | types=String
+      LoadLimitation = True | access=ReadWrite | types=Boolean
+      MaintainCommunicationDuringNetworkFaults = False | access=Read | types=Boolean
+      MaxBandwidthForCyclicIoData = 500000 | access=Read | types=Int32
+      MediaRedundancyRole = NotInRing | access=ReadWrite | types=MediaRedundancyRole,Int32
+      Name = PROFINET-Schnittstelle_1 | access=ReadWrite | types=String
+      OverwriteDeviceNames = False | access=ReadWrite | types=Boolean
+      PnSendClock = 1000000 | access=ReadWrite | types=Int64
+      PnSubslotNumber = 32768 | access=Read | types=Int32
+      PositionNumber = 32768 | access=Read | types=Int32
+      SNMPDefaultSettingActive = False | access=ReadWrite | types=Boolean
+      SNMPReadOnlyCommunityNameDefaultSetting = public | access=Read | types=String
+      SNMPReadOnlyDefaultSettingActive = False | access=Read | types=Boolean
+      SNMPReadWriteCommunityNameDefaultSetting = private | access=Read | types=String
+      TimeSynchronizationNtp = False | access=ReadWrite | types=Boolean
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+      UseWebServerForInterface = False | access=ReadWrite | types=Boolean
+  ITEM PROFINET-Schnittstelle_2 | type= | slot=33024
+    NETWORK type=Ethernet nodes=1
+      NODE X2 | address=192.168.1.1 | subnet=<none>
+        Address = 192.168.1.1 | access=ReadWrite
+    ALL ATTRIBUTES (34)
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      CalculatedBandwidthForCyclicIoData = 0 | access=Read | types=Int32
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      DCPReadOnlyDefaultSettingActive = True | access=ReadWrite | types=Boolean
+      DeviceReplacementWithoutExchangeableMedium = True | access=ReadWrite | types=Boolean
+      DiagnosticsCommunicationError = False | access=ReadWrite | types=Boolean
+      IECV22LLDPMode = False | access=ReadWrite | types=Boolean
+      InterfaceOperatingMode = IoController | access=ReadWrite | types=InterfaceOperatingModes,Int32
+      InterfaceType = Ethernet | access=Read | types=NetType,Int32
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsIoController = True | access=Read | types=Boolean
+      IsIoDevice = False | access=ReadWrite | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      KeepAlivesInterval = 30 | access=Read | types=Int32
+      Label = X2 | access=Read | types=String
+      LoadLimitation = False | access=ReadWrite | types=Boolean
+      MaintainCommunicationDuringNetworkFaults = False | access=Read | types=Boolean
+      MaxBandwidthForCyclicIoData = 0 | access=Read | types=Int32
+      Name = PROFINET-Schnittstelle_2 | access=ReadWrite | types=String
+      OverwriteDeviceNames = False | access=ReadWrite | types=Boolean
+      PnSendClock = 1000000 | access=ReadWrite | types=Int64
+      PnSubslotNumber = 33024 | access=Read | types=Int32
+      PositionNumber = 33024 | access=Read | types=Int32
+      SNMPDefaultSettingActive = False | access=ReadWrite | types=Boolean
+      SNMPReadOnlyCommunityNameDefaultSetting = public | access=Read | types=String
+      SNMPReadOnlyDefaultSettingActive = False | access=Read | types=Boolean
+      SNMPReadWriteCommunityNameDefaultSetting = private | access=Read | types=String
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+      UseWebServerForInterface = False | access=ReadWrite | types=Boolean
+  ITEM Port_1 | type= | slot=32769
+    ALL ATTRIBUTES (24)
+      AlternativePartnerPorts = False | access=ReadWrite | types=Boolean
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      CableName = None | access=Read | types=CableName,Int64
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      EndOfDetectionOfAccessibleDevices = False | access=ReadWrite | types=Boolean
+      EndOfSyncDomain = False | access=ReadWrite | types=Boolean
+      EndOfTopologyDiscovery = False | access=ReadWrite | types=Boolean
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Label = P1R | access=Read | types=String
+      MediumAttachmentType = Copper | access=Read | types=MediumAttachmentType,Int32
+      Name = Port_1 | access=ReadWrite | types=String
+      PnSubslotNumber = 32769 | access=Read | types=Int32
+      PortActivation = True | access=ReadWrite | types=Boolean
+      PortMonitoring = False | access=ReadWrite | types=Boolean
+      PositionNumber = 32769 | access=Read | types=Int32
+      TransmissionRateAndDuplex = Automatic | access=ReadWrite | types=TransmissionRateAndDuplex,Int32
+      TransmissionRateAutoNegotiation = True | access=Read | types=Boolean
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+  ITEM Port_2 | type= | slot=32770
+    ALL ATTRIBUTES (24)
+      AlternativePartnerPorts = False | access=ReadWrite | types=Boolean
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      CableName = None | access=Read | types=CableName,Int64
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      EndOfDetectionOfAccessibleDevices = False | access=ReadWrite | types=Boolean
+      EndOfSyncDomain = False | access=ReadWrite | types=Boolean
+      EndOfTopologyDiscovery = False | access=ReadWrite | types=Boolean
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Label = P2R | access=Read | types=String
+      MediumAttachmentType = Copper | access=Read | types=MediumAttachmentType,Int32
+      Name = Port_2 | access=ReadWrite | types=String
+      PnSubslotNumber = 32770 | access=Read | types=Int32
+      PortActivation = True | access=ReadWrite | types=Boolean
+      PortMonitoring = False | access=ReadWrite | types=Boolean
+      PositionNumber = 32770 | access=Read | types=Int32
+      TransmissionRateAndDuplex = Automatic | access=ReadWrite | types=TransmissionRateAndDuplex,Int32
+      TransmissionRateAutoNegotiation = True | access=Read | types=Boolean
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+  ITEM Port_1 | type= | slot=33025
+    ALL ATTRIBUTES (23)
+      AlternativePartnerPorts = False | access=ReadWrite | types=Boolean
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      CableName = None | access=Read | types=CableName,Int64
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      EndOfDetectionOfAccessibleDevices = False | access=ReadWrite | types=Boolean
+      EndOfTopologyDiscovery = False | access=ReadWrite | types=Boolean
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Label = P1 | access=Read | types=String
+      MediumAttachmentType = Copper | access=Read | types=MediumAttachmentType,Int32
+      Name = Port_1 | access=ReadWrite | types=String
+      PnSubslotNumber = 33025 | access=Read | types=Int32
+      PortActivation = True | access=ReadWrite | types=Boolean
+      PortMonitoring = False | access=ReadWrite | types=Boolean
+      PositionNumber = 33025 | access=Read | types=Int32
+      TransmissionRateAndDuplex = Automatic | access=ReadWrite | types=TransmissionRateAndDuplex,Int32
+      TransmissionRateAutoNegotiation = True | access=Read | types=Boolean
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+
+DEVICE HMI_Unified_PC | System:Device.PC
+  ITEM HMI_Unified_PC | type=- | slot=-
+    ALL ATTRIBUTES (10)
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      IsGsd = False | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Name = HMI_Unified_PC | access=ReadWrite | types=String
+      TypeIdentifier = System:Device.PC | access=Read | types=String
+      TypeIdentifierNormalized = System:Device.PC | access=Read | types=String
+      TypeName = SIMATIC PC station | access=Read | types=String
+      UnpluggedItems = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+  ITEM SIMATIC PC-Station | type=System:Rack.PC | slot=0
+    ALL ATTRIBUTES (10)
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Container = Siemens.Engineering.HW.DeviceImpl | access=Read | types=HardwareObject
+      IsBuiltIn = False | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Name = SIMATIC PC-Station | access=ReadWrite | types=String
+      PositionNumber = 0 | access=Read | types=Int32
+      TypeIdentifier = System:Rack.PC | access=Read | types=String
+      TypeIdentifierNormalized = System:Rack.PC | access=Read | types=String
+      TypeName = Rail | access=Read | types=String
+  ITEM HMI_RT_1 | type=OrderNumber:6AV2 155-xxxxx-xxxx/21.0.0.0 | slot=1
+    ALL ATTRIBUTES (9)
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      IsBuiltIn = False | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Name = HMI_RT_1 | access=Read | types=String
+      PositionNumber = 1 | access=Read | types=Int32
+      TypeIdentifier = OrderNumber:6AV2 155-xxxxx-xxxx/21.0.0.0 | access=Read | types=String
+      TypeIdentifierNormalized = OrderNumber:6AV2155-xxxxx-xxxx/21.0.0.0 | access=Read | types=String
+  ITEM IE_Allgemein_1 | type=OrderNumber:IE_CP/SW V8.2 ... | slot=2
+    ALL ATTRIBUTES (17)
+      Author = mueller-winkelmann | access=ReadWrite | types=String
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      FirmwareVersion = V8.2.0 | access=Read | types=String
+      IsBuiltIn = False | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      LocationIdentifier =  | access=ReadWrite | types=String
+      Name = IE_Allgemein_1 | access=ReadWrite | types=String
+      OrderNumber = IE_CP | access=Read | types=String
+      PlantDesignation =  | access=ReadWrite | types=String
+      PositionNumber = 2 | access=Read | types=Int32
+      TypeIdentifier = OrderNumber:IE_CP/SW V8.2 ... | access=Read | types=String
+      TypeIdentifierNormalized = OrderNumber:IE_CP/SW V8.2 ... | access=Read | types=String
+      TypeName = IE General | access=Read | types=String
+  ITEM Stationmanager | type= | slot=125
+    ALL ATTRIBUTES (9)
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Name = Stationmanager | access=Read | types=String
+      PositionNumber = 125 | access=Read | types=Int32
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+  ITEM PROFINET interface | type=OrderNumber:IEGeneral.Interface.8.2.0 | slot=1
+    NETWORK type=Ethernet nodes=1
+      NODE X1 | address=192.168.0.20 | subnet=PN_Tankregelung
+        Address = 192.168.0.20 | access=ReadWrite
+    ALL ATTRIBUTES (24)
+      CalculatedBandwidthForCyclicIoData = 0 | access=Read | types=Int32
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      DiagnosticsCommunicationError = False | access=ReadWrite | types=Boolean
+      IECV22LLDPMode = True | access=Read | types=Boolean
+      InterfaceAssignmentType = 1 | access=Read | types=UInt32
+      InterfaceLabel = 0 | access=Read | types=String
+      InterfaceOperatingMode = IoController | access=Read | types=InterfaceOperatingModes,Int32
+      InterfaceType = Ethernet | access=Read | types=NetType,Int32
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      KeepAlivesInterval = 30 | access=ReadWrite | types=Int32
+      Label = X1 | access=Read | types=String
+      MaxBandwidthForCyclicIoData = 500000 | access=Read | types=Int32
+      Name = PROFINET interface | access=ReadWrite | types=String
+      PnSendClock = 1000000 | access=ReadWrite | types=Int64
+      PnSubslotNumber = 32768 | access=Read | types=Int32
+      PositionNumber = 1 | access=Read | types=Int32
+      TypeIdentifier = OrderNumber:IEGeneral.Interface.8.2.0 | access=Read | types=String
+      TypeIdentifierNormalized = OrderNumber:IEGeneral.Interface.8.2.0 | access=Read | types=String
+      TypeName =  | access=Read | types=String
+  ITEM Port_1 | type= | slot=1
+    ALL ATTRIBUTES (19)
+      CableName = None | access=Read | types=CableName,Int64
+      Classification = None | access=Read | types=DeviceItemClassifications,Int64
+      Comment =  | access=ReadWrite | types=String
+      CommentML = Siemens.Engineering.MultilingualText | access=Read | types=MultilingualText
+      Container = Siemens.Engineering.HW.DeviceItemImpl | access=Read | types=HardwareObject
+      IsBuiltIn = True | access=Read | types=Boolean
+      IsPlugged = True | access=Read | types=Boolean
+      Items = Siemens.Engineering.HW.DeviceItemAssociation | access=Read | types=DeviceItemAssociation
+      Label = P1 | access=Read | types=String
+      MediumAttachmentType = Copper | access=Read | types=MediumAttachmentType,Int32
+      Name = Port_1 | access=ReadWrite | types=String
+      PnSubslotNumber = 32769 | access=Read | types=Int32
+      PortActivation = True | access=ReadWrite | types=Boolean
+      PositionNumber = 1 | access=Read | types=Int32
+      TransmissionRateAndDuplex = Automatic | access=ReadWrite | types=TransmissionRateAndDuplex,Int32
+      TransmissionRateAutoNegotiation = True | access=Read | types=Boolean
+      TypeIdentifier = <null> | access=Read | types=String
+      TypeIdentifierNormalized = <null> | access=Read | types=String
+      TypeName =  | access=Read | types=String
+
+HMI SOFTWARE on HMI_Unified_PC | connections=1
+  SW ALL ATTRIBUTES (2)
+  SW   Name = HMI_RT_1 | access=Read | types=String
+  SW   RuntimeSettings = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiRuntimeSetting | access=Read | types=HmiRuntimeSetting
+  RTS OBJECT HmiRuntimeSetting
+  RTS   AutoLogOffURL = <null> | access=ReadWrite
+  RTS   BitSelection = False | access=ReadWrite
+  RTS   BitSelectionStrategyForResourceLists = ExactMatch | access=ReadWrite
+  RTS   BitSelectionStrategyForTagDynamization = ExactMatch | access=ReadWrite
+  RTS   CentralInputHint = Customized | access=ReadWrite
+  RTS   CentralPanning = Customized | access=ReadWrite
+  RTS   CentralZooming = Customized | access=ReadWrite
+  RTS   EnableLanguageCompatibleFontFamilies = False | access=ReadWrite
+  RTS   GMPEnabled = False | access=ReadWrite
+  RTS   GeneralESIGCommentsStrategy = BothComments | access=ReadWrite
+  RTS   HmiExclusiveOperationSettings = <null> | access=ReadWrite
+  RTS   HmiReportingSettings = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiReportingSettings | access=ReadWrite
+  RTS>HmiReportingSettings OBJECT HmiReportingSettings
+  RTS>HmiReportingSettings   IsReportingEnabled = False | access=ReadWrite
+  RTS>HmiReportingSettings   ReportingDatabaseStorage = ProjectFolder | access=ReadWrite
+  RTS>HmiReportingSettings   ReportingDatabaseStoragePath =   | access=ReadWrite
+  RTS>HmiReportingSettings   ReportingMainStorage = Default | access=ReadWrite
+  RTS>HmiReportingSettings   ReportingMainStoragePath =   | access=ReadWrite
+  RTS   HmiUnifiedTagSettings = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiUnifiedTagSettings | access=ReadWrite
+  RTS>HmiUnifiedTagSettings OBJECT HmiUnifiedTagSettings
+  RTS>HmiUnifiedTagSettings   IgnoreInitialQCNotifications = True | access=ReadWrite
+  RTS>HmiUnifiedTagSettings   IgnoreTimestampNotifications = True | access=ReadWrite
+  RTS>HmiUnifiedTagSettings   TagOptimizationActive = False | access=ReadWrite
+  RTS   HmiUpssRuntimeSettings = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiUpssRuntimeSettings | access=ReadWrite
+  RTS>HmiUpssRuntimeSettings OBJECT HmiUpssRuntimeSettings
+  RTS>HmiUpssRuntimeSettings   GlobalScopePersistencyAuthorization = My WinCC Unified - Lese- und Schreibzugriff auf alle Benutzereinstellungen | access=ReadWrite
+  RTS>HmiUpssRuntimeSettings   PersistencyStrategy = UserScope | access=ReadWrite
+  RTS   LanguageAndFonts = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiLanguageAndFontAssociation | access=Read
+  RTS   MaxLoginRuntimeSettings = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiMaxLoginRuntimeSettings | access=ReadWrite
+  RTS>MaxLoginRuntimeSettings OBJECT HmiMaxLoginRuntimeSettings
+  RTS>MaxLoginRuntimeSettings   EnableLockAfterNumberOfAttempts = False | access=ReadWrite
+  RTS>MaxLoginRuntimeSettings   MaxLoginErrors = 5 | access=ReadWrite
+  RTS   OpcUaServerRuntimeSettings = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiOpcUaServerRuntimeSettings | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings OBJECT HmiOpcUaServerRuntimeSettings
+  RTS>OpcUaServerRuntimeSettings   ActAsOPCServer = False | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   AllowAlarmOperations = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   EnableAlarmConditions = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   EnableGuestAuthentication = False | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   EnableLocalDiscoveryServer = False | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   EnableUsernameAndPasswordAuthentication = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   EndpointUrlPortNumber = 4890 | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   MaxMonitoredItemPerSubscriptionCount = 0 | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   MaxSessionCount = 100 | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   MaxSessionTimeout = 600000 | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   MinPublishingInterval = 100 | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurity128RsaModeSigned = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurity128RsaModeSignedAndEncrypted = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurity256ModeSigned = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurity256ModeSignedAndEncrypted = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurity256ShaModeSigned = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurity256ShaModeSignedAndEncrypted = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurityAes128Sha256RsaOaepSigned = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurityAes128Sha256RsaOaepSignedAndEncrypted = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurityAes256Sha256RsaPssSigned = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurityAes256Sha256RsaPssSignedAndEncrypted = True | access=ReadWrite
+  RTS>OpcUaServerRuntimeSettings   OpcUaServerSecurityNone = False | access=ReadWrite
+  RTS   ProcessDiagnosticsRuntimeSettings = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiProcessDiagnosticsRuntimeSettings | access=ReadWrite
+  RTS>ProcessDiagnosticsRuntimeSettings OBJECT HmiProcessDiagnosticsRuntimeSettings
+  RTS>ProcessDiagnosticsRuntimeSettings   CriteriaAnalysisAbsoluteAddress = False | access=ReadWrite
+  RTS>ProcessDiagnosticsRuntimeSettings   CriteriaAnalysisAll = TheFirstFaultyOperand | access=ReadWrite
+  RTS>ProcessDiagnosticsRuntimeSettings   CriteriaAnalysisComment = False | access=ReadWrite
+  RTS>ProcessDiagnosticsRuntimeSettings   CriteriaAnalysisExtendText = None | access=ReadWrite
+  RTS>ProcessDiagnosticsRuntimeSettings   CriteriaAnalysisSymbol = True | access=ReadWrite
+  RTS>ProcessDiagnosticsRuntimeSettings   CriteriaAnalysisValue = False | access=ReadWrite
+  RTS>ProcessDiagnosticsRuntimeSettings   EnableProcessDiagnostics = False | access=ReadWrite
+  RTS   RuntimeResourceSettings = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiRuntimeResourceSettings | access=ReadWrite
+  RTS>RuntimeResourceSettings OBJECT HmiRuntimeResourceSettings
+  RTS>RuntimeResourceSettings   EnableHighResolutionGraphicsOptimization = False | access=ReadWrite
+  RTS   ScreenResolution = SR_1920X1080 | access=ReadWrite
+  RTS   StartScreen = Tank_Overview | access=ReadWrite
+  RTS   TelemetryRuntimeSettings = Siemens.Engineering.HmiUnified.RuntimeSettings.HmiTelemetryRuntimeSettings | access=ReadWrite
+  RTS>TelemetryRuntimeSettings OBJECT HmiTelemetryRuntimeSettings
+  RTS>TelemetryRuntimeSettings   TelemetryActive = False | access=ReadWrite
+  RTS>TelemetryRuntimeSettings   TelemetryStorageFolder =  | access=ReadWrite
+  RTS>TelemetryRuntimeSettings   TelemetryStorageMedia = None | access=ReadWrite
+  CONNECTION HMI_Verbindung_1
+    driver=SIMATIC S7 1200/1500
+    partner=
+    station=
+    node=
+    initialAddress=Version=16.0.0.0;CommunicationInterface=Industrial Ethernet;HostAccessPoint=S7ONLINE;HostAddress=192.168.0.20;PlcAddress=192.168.0.19;
+    disabledAtStartup=False
+    driverProperties=6
+      Physic.LocAddress = 192.168.0.20 | info=Specifies the device address.
+
+      Physic.LocDeviceName = S7ONLINE | info=Specifies the logical device name.
+
+      Protocol.RemStAddress = 192.168.0.19 | info=Specifies the station address of the CPU.
+
+      Protocol.Password =  | info=PLC protection level
+
+      Protocol.RemStAddress = 192.168.0.19 | info=Specifies the station address of the CPU.
+
+      Protocol.Password =  | info=PLC protection level
+
+Dump written to C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\attach-dump.log

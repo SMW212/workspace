@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<DownloadTask xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ProjectInfo ProjectId="10e9ef8b-2b07-44a0-8674-680e0f214f0d" ESProjectName="Tankregelung" ESDeviceName="HMI_RT_1" RtProjectFolderName="Tankregelung.HMI_Unified_PC[SIMATIC PC station - WinCC Unified PC RT]" RtProjectName="Tankregelung.HMI_Unified_PC[SIMATIC PC station - WinCC Unified PC RT]" DeviceType="SIMATIC PC station - WinCC Unified PC RT" DeviceVersion="21.0.0.0" CreationTime="08/27/2026 16:45:14" FirmwareFileName="" RuntimeFileName="" PRCV="7.0.0.0" RTCV="0.0.0.0" RTReleaseNo="21.0.0.0" ImageReleaseNo="0.0.0.0" />
+  <DeltaDownload>deltas\2\ChromIdentification.rdf</DeltaDownload>
+  <DeltaDownload>deltas\2\deltaconfig_HmiRuntime.rdf</DeltaDownload>
+  <DeltaDownload>deltas\2\deltaConfig_LicenseCounter.rdf</DeltaDownload>
+  <DeltaDownload>deltas\2\deltaES2RTID.rdf</DeltaDownload>
+  <DeltaDownload>deltas\2\deltaMain.rdf</DeltaDownload>
+  <DeltaDownload>deltas\2\deltaTextLibrary_3_1031.rdf</DeltaDownload>
+  <DeltaDownload>deltas\2\ProjectCharacteristics.rdf</DeltaDownload>
+  <DeltaDownload>deltas\2\config\CompileTimestamp.txt</DeltaDownload>
+  <DeltaDownload>deltas\2\config\config.level</DeltaDownload>
+</DownloadTask>

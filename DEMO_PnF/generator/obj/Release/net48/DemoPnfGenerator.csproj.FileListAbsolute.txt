@@ -1,0 +1,11 @@
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\bin\Release\net48\DemoPnfGenerator.exe.config
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\bin\Release\net48\DemoPnfGenerator.exe
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\bin\Release\net48\DemoPnfGenerator.pdb
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\obj\Release\net48\DemoPnfGenerator.csproj.AssemblyReference.cache
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\obj\Release\net48\DemoPnfGenerator.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\obj\Release\net48\DemoPnfGenerator.AssemblyInfoInputs.cache
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\obj\Release\net48\DemoPnfGenerator.AssemblyInfo.cs
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\obj\Release\net48\DemoPnfGenerator.csproj.CoreCompileInputs.cache
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\obj\Release\net48\DemoPnfGenerator.sourcelink.json
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\obj\Release\net48\DemoPnfGenerator.exe
+C:\Users\mueller-winkelmann\Documents\workspace\DEMO_PnF\generator\obj\Release\net48\DemoPnfGenerator.pdb

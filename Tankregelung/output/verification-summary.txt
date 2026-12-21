@@ -1,0 +1,14 @@
+Tankregelung generation verification
+Generated: 2026-08-27T16:45:55.1491801+02:00
+PLC compile state: Warning
+PLC errors: 0
+PLC warnings: 7
+HMI compile state: Error
+HMI errors: 2
+HMI warnings: 0
+HMI screens: Tank_Overview, Alarms
+HMI tags: 16 process tags from DB_HMI_Tank plus 10 level-band indicators
+Archive: C:\Users\mueller-winkelmann\Documents\workspace\Tankregelung\output\Tankregelung.zap21
+Archive exists: True
+Unified connection: set the PLC host address to the PLCSIM Advanced virtual Ethernet address in TIA Portal
+Unified note: if password-policy errors remain, set matching runtime password and confirmation in TIA Portal, then compile again.

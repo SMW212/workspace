@@ -1,0 +1,33 @@
+TYPE "UDT_Zone"
+VERSION : 1.0
+   STRUCT
+      Occupied : Bool;
+      Fault : Bool;
+      CarrierId : Int;
+   END_STRUCT;
+END_TYPE
+
+TYPE "UDT_Carrier"
+VERSION : 1.0
+   STRUCT
+      Id : Int;
+      Zone : Int;
+      HasPart : Bool;
+      Built : Bool;
+      Held : Bool;
+      BlockedMoves : Int;
+      CompletedCycles : DInt;
+   END_STRUCT;
+END_TYPE
+
+TYPE "UDT_Station"
+VERSION : 1.0
+   STRUCT
+      Zone : Int;
+      State : Int;
+      Active : Bool;
+      Fault : Bool;
+      CarrierId : Int;
+      CycleTime : Time;
+   END_STRUCT;
+END_TYPE

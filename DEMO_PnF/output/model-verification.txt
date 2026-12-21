@@ -1,0 +1,12 @@
+﻿DEMO_PnF host-side behavioral model verification
+Generated: 2026-08-15T19:00:40.7124343+02:00
+Result: PASS
+Completed products: 6
+Load observed: True
+Build observed: True
+Unload observed: True
+Independent carrier flow observed: True
+Fault stop/recovery observed: True
+Manual step observed: True
+Collision count: 0
+Scope: host-side mirror of PLC rules; PLCSIM Advanced runtime still required for PLC execution proof

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\mueller-winkelmann\\Documents\\workspace\\Model-V1.5\\generator\\ModelV15Generator.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\mueller-winkelmann\\Documents\\workspace\\Model-V1.5\\generator\\ModelV15Generator.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\mueller-winkelmann\\Documents\\workspace\\Model-V1.5\\generator\\ModelV15Generator.csproj",
+        "projectName": "ModelV15Generator",
+        "projectPath": "C:\\Users\\mueller-winkelmann\\Documents\\workspace\\Model-V1.5\\generator\\ModelV15Generator.csproj",
+        "packagesPath": "C:\\Temp\\cursor-sandbox-cache\\a623dbc19277fd42605c255a6c6a0826\\nuget",
+        "outputPath": "C:\\Users\\mueller-winkelmann\\Documents\\workspace\\Model-V1.5\\generator\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\mueller-winkelmann\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "framework": "net48",
+            "targetAlias": "net48",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
+      },
+      "frameworks": {
+        "net48": {
+          "framework": "net48",
+          "targetAlias": "net48",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400\\RuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "win-x64": {
+          "#import": []
+        }
+      }
+    }
+  }
+}

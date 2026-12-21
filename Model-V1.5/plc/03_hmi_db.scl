@@ -1,0 +1,42 @@
+DATA_BLOCK "DB_PowerFree"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR
+   // Operator commands
+   Cmd_Start : Bool := FALSE;
+   Cmd_Stop : Bool := FALSE;
+   Cmd_Reset : Bool := FALSE;
+   Cmd_Auto : Bool := TRUE;
+   Cmd_Manual : Bool := FALSE;
+   Cmd_Step : Bool := FALSE;
+   Cmd_Acknowledge : Bool := FALSE;
+
+   // Simulation controls
+   Sim_Enable : Bool := TRUE;
+   Sim_AutoInfeed : Bool := TRUE;
+   Sim_InfeedLeft : Bool := FALSE;
+   Sim_InfeedRight : Bool := FALSE;
+   Sim_FaultSegment : Int := 0;
+   Sim_FaultSwitch : Int := 0;
+   Sim_MoveInterval : Time := T#750ms;
+
+   // Plant status
+   Status_Running : Bool := FALSE;
+   Status_Auto : Bool := TRUE;
+   Status_Manual : Bool := FALSE;
+   Status_Fault : Bool := FALSE;
+   Status_Ready : Bool := TRUE;
+   Status_MovePulse : Bool := FALSE;
+   Status_ActiveProducts : Int := 0;
+   Status_CompletedProducts : DInt := 0;
+   Status_RejectedProducts : DInt := 0;
+   Status_NextProductId : DInt := 1;
+   Status_Text : String[80] := 'Ready - simulation';
+
+   // Power & Free model
+   Segments : Array[1..42] of "UDT_PF_Segment";
+   Switches : Array[1..6] of "UDT_PF_Switch";
+   Stations : Array[1..10] of "UDT_PF_Station";
+END_VAR
+BEGIN
+END_DATA_BLOCK
