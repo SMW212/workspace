@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Bridge/HmiConnectionStartupBridge.csproj" />
+  <Project Path="WinUI/HmiConnectionStartup.csproj" />
+</Solution>

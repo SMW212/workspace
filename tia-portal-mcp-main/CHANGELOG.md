@@ -1,0 +1,52 @@
+# Changelog
+
+## Unreleased
+
+- Stop `read_hardware_config` with `includeIoDetails` from adding one or two messages per
+  interface and port (#293). A negative start address or length of a `Diagnosis` address is
+  reported as null without a message, and so is a dynamic `Context` attribute that Portal reports
+  as not supported for the address. Negative values on other I/O types are still reported.
+- Add `create_type_group` and `delete_type_group` to `plc_write` for user folders under PLC data
+  types. They take `typePath` and mirror `create_block_group` / `delete_block_group`, including the
+  preview's `removes.types`/`removes.groups` and the `plc_deletes_group_contents` guard.
+- Report the server's own fixed refusals of a block or type import document instead of "Block
+  import did not complete.": bundle-format errors (for example text before the first `--- FILE:`
+  line), a bundle without a Simatic ML document, and a changed companion `.s7dcl`/`.s7res`
+  document. The companion refusal no longer names the document and tells the caller to submit
+  the `.xml` document alone, which is how a block exported from another project is imported.
+- Fix write and lifecycle tools missing from Claude Code in `read-write` and `full` mode since
+  4.6.0 (#288). Their input schemas no longer use a top-level `oneOf`, which the Anthropic API
+  rejects; the server still refuses `previewId` combined with direct arguments.
+- Raise the PLC write contract to `3.1`. A successful `update_tag` can report `tagState`
+  differences for values Portal changed, including unrequested changes to external-access flags.
+- Add `list_opcua_server_interfaces` to `plc_read`: exports each PLC's SIMATIC and user-configured
+  OPC UA server interface(s) as NodeSet XML under a fresh, GUID-named subfolder it creates under a
+  required, validated `exportDirectory`; it never deletes or overwrites a file that already exists.
+  This is the only way to inspect the SIMATIC interface's current node set through this server — it
+  has no project-tree node and is not surfaced by `browse_project_tree` or any other `plc_read`
+  operation. Read/export-only; PLC reads remain contract `1.0`.
+- All mutation tools can apply an exact preview through a short-lived `previewId` while repeating
+  current execution checks. Library writes use contract `2.1`.
+- All mutation tools now separate descriptive preview from nonprompting apply while retaining lifecycle confirmation and required execution checks. Project lifecycle writes use contract `2.0`.
+- VCI apply now resolves each item's current workspace and leaves without collecting descriptive
+  preview inventories. VCI write uses contract `3.0` and refuses the affected `SimaticSD` export
+  when the owning CPU's Safety runtime-group OB identity matches.
+- HMI apply now resolves and verifies current targets without collecting descriptive preview
+  inventories. HMI write uses contract `3.0`.
+- Network apply now executes from current targets without collecting descriptive configuration and
+  deletion plans. Network write uses contract `3.0` and retains the single-snapshot preview.
+- Network write admission, like HMI, reserves only the actual-apply response shape before binding.
+  An apply is no longer refused because its preview would not fit; an oversized `dryRun` is refused
+  after binding, before the hardware snapshot read.
+- Reduce escaping in canonical tool-result JSON for XML/SCL punctuation and ordinary BMP text.
+  Decoded values and public contract versions are unchanged; more values can fit the existing
+  character budgets. Audit response hashes change with the exact delivered JSON spelling;
+  PLC export content hashes are unchanged. SDK/client transport may escape structured data again.
+- Add `patch_block_logic` to `plc_write` for unique text replacements in existing block XML or
+  eligible external source. Patches retain the whole-export hash precondition, guarded import,
+  content diff, verification and full attempted-input audit. Types remain full-document writes.
+- Share compilation for calls containing two or more source-format block updates or patches:
+  compile committed imports once per PLC selector after the mutation loop, with informational
+  `compilationMode` and `sharedCompilations` results. Thanks to doerk77 for the contribution in #238.
+- Raise the PLC write contract from `2.0` to `2.1`, including patches and shared compilation
+  response members; PLC reads remain `1.0`.
